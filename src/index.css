@@ -1,0 +1,669 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Space+Mono:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Playfair Display', 'Georgia', serif;
+  --font-mono: 'Space Mono', ui-monospace, monospace;
+
+  --color-primary: #1a1a1a;
+  --color-accent: #c8102e;
+
+  --color-bg: #ffffff;
+  --color-bg-warm: #fafaf8;
+  --color-bg-section: #f5f4f0;
+
+  --color-text: #1a1a1a;
+  --color-text-secondary: #6b6b6b;
+  --color-text-muted: #999999;
+
+  --color-border: #e5e5e5;
+  --color-border-light: #f0f0f0;
+}
+
+/* 全局基础 */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #ffffff;
+  color: #1a1a1a;
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 滚动条 - 极简 */
+::-webkit-scrollbar {
+  width: 3px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d4d4d4;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #999;
+}
+
+/* ============================================
+   排版工具类
+   ============================================ */
+
+/* 超大章节编号 */
+.section-number {
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  font-size: clamp(5rem, 12vw, 10rem);
+  line-height: 0.85;
+  color: #1a1a1a;
+  letter-spacing: -0.04em;
+}
+
+/* 章节副标题 */
+.section-subtitle {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #999;
+}
+
+/* 正文衬线体 */
+.body-serif {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+}
+
+/* 等宽标签 */
+.mono-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* ============================================
+   分隔与装饰
+   ============================================ */
+
+/* 极细分隔线 */
+.divider {
+  height: 1px;
+  background: #e5e5e5;
+  width: 100%;
+}
+
+/* 锯齿波纹装饰 */
+.zigzag-line {
+  background: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 4px,
+    #1a1a1a 4px,
+    #1a1a1a 5px
+  );
+  height: 1px;
+}
+
+/* ============================================
+   交互与动效 — 高精度微幅线性缓动
+   ============================================ */
+
+.hover-lift {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+}
+
+.hover-scale {
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.hover-scale:hover {
+  transform: scale(1.02);
+}
+
+/* 图片悬停放大 */
+.img-zoom {
+  overflow: hidden;
+}
+.img-zoom img {
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.img-zoom:hover img {
+  transform: scale(1.05);
+}
+
+/* 下划线展开动画 */
+.underline-expand {
+  position: relative;
+}
+.underline-expand::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: #1a1a1a;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.underline-expand:hover::after {
+  width: 100%;
+}
+
+/* ============================================
+   布局辅助
+   ============================================ */
+
+/* 全宽容器 */
+.full-bleed {
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+}
+
+/* 章节间距 */
+.section-gap {
+  padding-top: 6rem;
+  padding-bottom: 6rem;
+}
+
+@media (min-width: 768px) {
+  .section-gap {
+    padding-top: 8rem;
+    padding-bottom: 8rem;
+  }
+}
+
+/* 项目图片网格 */
+.project-grid {
+  display: grid;
+  gap: 4px;
+}
+
+.project-grid-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.project-grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.project-grid-mixed {
+  grid-template-columns: 2fr 1fr;
+}
+
+/* ============================================
+   Tailwind 动画扩展
+   ============================================ */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes drawLine {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+.animate-draw-line {
+  animation: drawLine 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* ======== Architectural Design Elements ======== */
+/* ======== Architectural Design Elements ======== */
+@keyframes bounceTick {
+  0% { transform: scaleY(1); }
+  50% { transform: scaleY(1.5); }
+  100% { transform: scaleY(1); }
+}
+.animate-bounceTick { animation: bounceTick 0.8s ease-in-out infinite; }
+/* 鼠标点击式脉冲动画 */
+@keyframes clickPulse {
+  0% { transform: scale(1); opacity: 1; }
+  40% { transform: scale(1.6); opacity: 0.7; }
+  100% { transform: scale(2); opacity: 0; }
+}
+.animate-clickPulse { animation: clickPulse 0.6s ease-out forwards; }
+.color-block {
+  background: #f5f4f0; /* subtle light block */
+  padding: 1.5rem;
+  border: 1px solid #e5e5e5;
+  border-radius: 0.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.arch-line {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #1a1a1a 30%, #1a1a1a 70%, transparent);
+  margin: 1.5rem 0;
+}
+
+.arch-corner {
+  position: relative;
+  width: 1rem;
+  height: 1rem;
+}
+.arch-corner::before, .arch-corner::after {
+  content: '';
+  position: absolute;
+  background: #1a1a1a;
+}
+.arch-corner::before { /* horizontal */ width: 100%; height: 2px; top: 0; left: 0; }
+.arch-corner::after { /* vertical */ width: 2px; height: 100%; top: 0; left: 0; }
+
+/* ======== 建筑要素点击动画 CSS ======== */
+
+/* 1. 同心测量圆 */
+@keyframes arch-ring {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+.animate-arch-ring {
+  animation: arch-ring 1.8s cubic-bezier(0.1, 0.8, 0.2, 1) forwards;
+}
+
+/* 2. 测量刻度虚线圆旋转 */
+@keyframes arch-ring-dashed {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg) scale(0.2);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(45deg) scale(1.1);
+    opacity: 0;
+  }
+}
+.animate-arch-ring-dashed {
+  animation: arch-ring-dashed 2.0s cubic-bezier(0.1, 0.8, 0.2, 1) forwards;
+}
+
+/* 3. 角标外扩 */
+@keyframes arch-corners {
+  0% {
+    transform: translate(-50%, -50%) scale(0.3);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.2);
+    opacity: 0;
+  }
+}
+.animate-arch-corners {
+  animation: arch-corners 1.8s cubic-bezier(0.1, 0.8, 0.2, 1) forwards;
+}
+
+/* 4. 水平线向两侧延展 */
+@keyframes arch-line-h {
+  0% {
+    width: 0;
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.5;
+  }
+  100% {
+    width: 140px;
+    opacity: 0;
+  }
+}
+.animate-arch-line-h {
+  animation: arch-line-h 1.6s cubic-bezier(0.1, 0.8, 0.2, 1) forwards;
+}
+
+/* 5. 垂直线向上下延展 */
+@keyframes arch-line-v {
+  0% {
+    height: 0;
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.5;
+  }
+  100% {
+    height: 140px;
+    opacity: 0;
+  }
+}
+.animate-arch-line-v {
+  animation: arch-line-v 1.6s cubic-bezier(0.1, 0.8, 0.2, 1) forwards;
+}
+
+/* 6. 测绘文字向上淡出 */
+@keyframes arch-text {
+  0% {
+    transform: translate(12px, -8px);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate(24px, -24px);
+    opacity: 0;
+  }
+}
+.animate-arch-text {
+  animation: arch-text 2.2s cubic-bezier(0.1, 0.8, 0.2, 1) forwards;
+}
+
+/* 7. 指北针旋转放大的动画 */
+@keyframes arch-compass {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg) scale(0.3);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(180deg) scale(1.1);
+    opacity: 0;
+  }
+}
+.animate-arch-compass {
+  animation: arch-compass 2.2s cubic-bezier(0.1, 0.8, 0.2, 1) forwards;
+}
+
+/* 8. 桁架三角网格旋转放大的动画 */
+@keyframes arch-truss {
+  0% {
+    transform: translate(-50%, -50%) rotate(-30deg) scale(0.2);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(25deg) scale(1.2);
+    opacity: 0;
+  }
+}
+.animate-arch-truss {
+  animation: arch-truss 2.0s cubic-bezier(0.1, 0.8, 0.2, 1) forwards;
+}
+
+/* 9. 标高符号与测量刻度尺向两侧延展 */
+@keyframes arch-ruler-line {
+  0% {
+    width: 0;
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.6;
+  }
+  100% {
+    width: 180px;
+    opacity: 0;
+  }
+}
+.animate-arch-ruler-line {
+  animation: arch-ruler-line 1.8s cubic-bezier(0.1, 0.8, 0.2, 1) forwards;
+}
+
+/* 10. 轴测 3D 立方体旋转动画 */
+@keyframes arch-3d-rotate {
+  0% {
+    transform: translate(-50%, -50%) rotateX(60deg) rotateZ(0deg) scale(0.2);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(-50%, -50%) rotateX(60deg) rotateZ(90deg) scale(1.15);
+    opacity: 0;
+  }
+}
+.animate-arch-3d-rotate {
+  animation: arch-3d-rotate 2.4s cubic-bezier(0.1, 0.8, 0.2, 1) forwards;
+}
+
+/* 11. 规划分析扇形张开动画 */
+@keyframes arch-sector {
+  0% {
+    transform: translate(-50%, -50%) scale(0.2);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.2);
+    opacity: 0;
+  }
+}
+.animate-arch-sector {
+  animation: arch-sector 2.0s cubic-bezier(0.15, 0.85, 0.25, 1) forwards;
+}
+
+/* 12. 接收 JS 随机变量的标注文字漂移渐隐动画 */
+@keyframes arch-text-random {
+  0% {
+    transform: translate(var(--dx-start, 12px), var(--dy-start, -8px));
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate(var(--dx-end, 24px), var(--dy-end, -24px));
+    opacity: 0;
+  }
+}
+.animate-arch-text-random {
+  animation: arch-text-random 2.4s cubic-bezier(0.1, 0.8, 0.2, 1) forwards;
+}
+
+/* 13. 精准中心红点呼吸淡出动画 */
+@keyframes arch-center-dot {
+  0% {
+    transform: translate(-50%, -50%) scale(0.5);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.2);
+  }
+  20% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(0.6);
+    opacity: 0;
+  }
+}
+.animate-arch-center-dot {
+  animation: arch-center-dot 2.4s cubic-bezier(0.1, 0.8, 0.2, 1) forwards;
+}
+
+/* 14. 蓝图流光虚线流动 */
+@keyframes blueprint-dash {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+.animate-blueprint-flow {
+  animation: blueprint-dash 1.8s linear infinite;
+  will-change: stroke-dashoffset;
+  transform: translate3d(0, 0, 0);
+}
+
+/* 15. 慢速逆时针旋转 */
+@keyframes spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+.animate-spin-reverse-slow {
+  animation: spin-reverse 45s linear infinite;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+/* ======== 专门针对背景建筑线稿的无限循环动画 ======== */
+@keyframes bg-arch-ring-loop {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.22;
+  }
+  100% {
+    transform: scale(1.3);
+    opacity: 0;
+  }
+}
+.animate-bg-arch-ring-loop {
+  animation: bg-arch-ring-loop 12s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+}
+
+@keyframes bg-arch-pulse {
+  0%, 100% {
+    opacity: 0.12;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(1.03);
+  }
+}
+.animate-bg-arch-pulse {
+  animation: bg-arch-pulse 10s ease-in-out infinite;
+}
+
+@keyframes bg-arch-flow-h {
+  0% {
+    transform: scaleX(0.85);
+    opacity: 0.1;
+  }
+  50% {
+    transform: scaleX(1.15);
+    opacity: 0.38;
+  }
+  100% {
+    transform: scaleX(0.85);
+    opacity: 0.1;
+  }
+}
+.animate-bg-arch-flow-h {
+  animation: bg-arch-flow-h 9s ease-in-out infinite;
+}
+
+@keyframes bg-arch-flow-v {
+  0% {
+    transform: translateY(-25px);
+    opacity: 0.15;
+  }
+  50% {
+    transform: translateY(25px);
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(-25px);
+    opacity: 0.15;
+  }
+}
+.animate-bg-arch-flow-v {
+  animation: bg-arch-flow-v 11s ease-in-out infinite;
+}
+
+@keyframes bg-arch-dash-flow {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 40px 0;
+  }
+}
+.animate-bg-arch-dash-flow {
+  animation: bg-arch-dash-flow 5s linear infinite;
+}/* ======== 往复式、无缝、高性能空间测绘动画 ======== */
+@keyframes surveyor-oscillate {
+  0% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-180deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+.animate-surveyor-oscillate {
+  animation: surveyor-oscillate 24s ease-in-out infinite;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+@keyframes needle-oscillate {
+  0% {
+    transform: rotate(-45deg);
+  }
+  50% {
+    transform: rotate(45deg);
+  }
+  100% {
+    transform: rotate(-45deg);
+  }
+}
+.animate-needle-oscillate {
+  animation: needle-oscillate 14s ease-in-out infinite;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+@keyframes blueprint-dash-oscillate {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  50% {
+    stroke-dashoffset: 35;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+.animate-blueprint-flow-oscillate {
+  animation: blueprint-dash-oscillate 3.2s ease-in-out infinite;
+  will-change: stroke-dashoffset;
+  transform: translate3d(0, 0, 0);
+}
