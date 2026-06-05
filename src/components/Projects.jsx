@@ -35,7 +35,7 @@ export default function Projects() {
         {
           title: '前期多维理性诊断',
           subTitle: 'SITE DATA DIAGNOSIS',
-          image: '1m_2m01.png',
+          image: '1m_2m01.jpg',
           visualHighlights: [
             '场地01气候分析（主导风向风频、季节降水分配与积水诊断）',
             '02区位分析与 03上位规划分析（生态走廊红线与用地控制）',
@@ -47,7 +47,7 @@ export default function Projects() {
         {
           title: '15分钟生活圈与场地痛点识别',
           subTitle: 'SPATIAL RADIATION & RETROFIT',
-          image: '1m_2m01.png',
+          image: '1m_2m01.jpg',
           visualHighlights: [
             '09 15分钟生活圈分析图（展示公共服务节点步行可达与覆盖盲区）',
             '06场地现状条件底图（标出地下隐蔽管网、老旧绿地与退化硬质铺装）',
@@ -69,7 +69,7 @@ export default function Projects() {
         {
           title: '空间行为学与材料固碳对比',
           subTitle: 'BEHAVIOROLOGY & CARBON QUANTIFICATION',
-          image: '1m_2m01.png',
+          image: '1m_2m01.jpg',
           visualHighlights: [
             '06空间行为学分析：6组带红色小人的轴测图分析空间高频行为',
             '05可持续设计策略：木材、再生混凝土与传统钢结构隐含碳量化图表'
@@ -99,7 +99,7 @@ export default function Projects() {
         {
           title: '封面、区位与设计推演',
           subTitle: 'AGE-FRIENDLY EXPLODED VIEW',
-          image: '适老化空间温度设计2.png',
+          image: '适老化空间温度设计2.jpg',
           visualHighlights: [
             '极具视觉冲击力的“大尺寸适老住宅全解构爆炸轴测图”',
             '南向立体疗愈菜园与坡屋顶雨水暗渠系统联动透视',
@@ -110,7 +110,7 @@ export default function Projects() {
         {
           title: '适老生理数据与日照小气候分析',
           subTitle: 'MICRO-CLIMATE & PHYSIOLOGY',
-          image: '适老化空间温度设计1.png',
+          image: '适老化空间温度设计1.jpg',
           visualHighlights: [
             '关中农村老龄化现状及常住人口结构特征折线图',
             '日照时数分析（冬至日、春分日、夏至日的太阳倾角与阴影遮挡计算）',
@@ -121,7 +121,7 @@ export default function Projects() {
         {
           title: '精细化无障碍适老节点设计',
           subTitle: 'ERGONOMIC ACCESSIBLE DETAILS',
-          image: '适老化空间温度设计2.png',
+          image: '适老化空间温度设计2.jpg',
           visualHighlights: [
             '洗漱台、坐便器、防滑淋浴区及其回转活动空间国际标准图解',
             '适老橱柜膝部容纳空腔、升降拉篮与高对比度标识尺度',
@@ -183,7 +183,7 @@ export default function Projects() {
         {
           title: '霓虹封面与流线推演',
           subTitle: 'CYBERPUNK INTERIOR DESIGN',
-          image: '朋克九八1.png',
+          image: '朋克九八1.jpg',
           visualHighlights: [
             '炫酷、具有视觉张力的“日蚀酒吧”全景霓虹内景渲染图',
             '由商业酒水“点单-调酒-消费-社交”闭环反推的空间流线逻辑',
@@ -194,7 +194,7 @@ export default function Projects() {
         {
           title: '灯光照度分析与三维行为轴测',
           subTitle: 'LIGHTING CONTROL & ACTION AXONOMETRIC',
-          image: '朋克九八2.png',
+          image: '朋克九八2.jpg',
           visualHighlights: [
             '日蚀酒吧一、二层灯光照度平面模拟图与控制照度分区',
             '6组三维轴测大样：分析卡座会客、吧台点单、水吧阅读、角落私密聊天流线',
@@ -205,7 +205,7 @@ export default function Projects() {
         {
           title: '汉境观澜：汉中非遗艺术生态公园再规划',
           subTitle: 'ECOLOGICAL PARK REPLANNING',
-          image: '海绵城市计划-汉中自然生态艺术公园.png',
+          image: '海绵城市计划-汉中自然生态艺术公园.jpg',
           visualHighlights: [
             '汉中天汉大剧院东侧、天汉湿地公园核心节点彩色总体平面图',
             '“全域游憩环”与“空中生态栈道”的立体游线交织系统',
