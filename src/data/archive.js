@@ -1,5 +1,5 @@
 // 履历与设计档案 —— 全部文案集中在这里，改档案只动这个文件
-// 事实来源：站内原有内容 + 已上线作品，未新增未经验证的荣誉
+// 事实来源：站内原有内容 + 已上线作品 + 用户的接单/个人 IP 项目
 
 export const profile = {
   name: '崔金林',
@@ -14,36 +14,59 @@ export const profile = {
   location: '陕西 · 汉中',
 };
 
-// 顶部四格计量：数字全部可由站内内容核对
+// 顶部计量：数字全部可由站内内容核对
 export const stats = [
   { value: '13', unit: 'WORKS', label: '作品总数', desc: '空间方案 + CG 影像' },
   { value: '04', unit: 'SCHEMES', label: '空间设计', desc: '场地诊断到装配大样' },
   { value: '09', unit: 'CG', label: '三维影像', desc: '场景 / 特效 / 产品' },
+  { value: '01', unit: 'CLIENT', label: '商业交付', desc: 'AI 模型人工修复' },
   { value: '04', unit: 'AWARDS', label: '竞赛与荣誉', desc: '省级 1 · 国家级 2 · 院级 1' },
 ];
 
-// 能力标签：不再用进度条假装精确，改用分组标签
+// 能力标签：只留现在还在用的
 export const skills = [
   {
     group: 'SPATIAL / 空间',
-    items: ['AutoCAD', 'SketchUp', 'Rhino', 'Grasshopper', 'D5 Render', 'Enscape', 'Lumion'],
+    items: ['AutoCAD', 'SketchUp', 'Rhino', 'Grasshopper', 'D5 Render', 'Enscape', 'QGIS'],
   },
   {
     group: 'CG / 三维影像',
     items: ['Blender', '三渲二 Toon Shading', '描边 / 几何节点', '绑定 Rigging', '产品动画'],
   },
   {
+    group: 'CHARACTER / 角色',
+    items: ['VRoid', 'VRM / VTubeStudio', '模型修复', '拓扑清理'],
+  },
+  {
     group: 'VISUAL / 表达',
     items: ['Photoshop', 'Illustrator', 'InDesign', 'After Effects'],
   },
-  {
-    group: 'AI & DATA / 分析',
-    items: ['Stable Diffusion', 'Midjourney', 'QGIS', 'ArcGIS'],
-  },
 ];
 
-// 时间轴：按时间倒序，奖项/实践/项目混排在同一条脊线上
-export const timeline = [
+// 登记表：按时间倒序，一行一条，点开看细节
+export const register = [
+  {
+    date: '2026.11',
+    type: 'CLIENT',
+    title: 'AI 生成角色模型 · 人工修复',
+    org: '商业委托 · 客户外包',
+    points: [
+      '客户提供的 AI 生成「人 + 鱼尾」角色模型，拓扑混乱、比例失真',
+      '人工清理网格、修正比例与形体穿插，重做骨骼与蒙皮',
+      '交付可直接用于动画的 .blend 终版工程',
+    ],
+  },
+  {
+    date: '2026.09',
+    type: 'PROJECT',
+    title: 'ArtNh · 个人 IP 形象',
+    org: '虚拟形象 / 品牌视觉',
+    points: [
+      'VRoid 建模 → VRM 导出，可直接驱动于 VTubeStudio',
+      '配套签名动画与个人品牌视觉体系',
+      '同一身份贯穿作品集站点与对外接单',
+    ],
+  },
   {
     date: '2026',
     type: 'PROJECT',
@@ -127,6 +150,6 @@ export const statement = {
   lead: '我的工作方法只有一条主线：先诊断，再转译。',
   paras: [
     '在空间设计里，这套方法叫「问题诊断 — 韧性对应 — 空间转译 — 可持续设计」：把气候、人流、行为这些宏观指标，翻译成居民日常能感知、低门槛的空间语言。',
-    '同样的逻辑被我搬到了影像里——先想清楚画面要说什么，再决定光从哪儿来、颜色压在哪个区段、镜头怎么走。工具从 CAD、SU、D5 换成了 Blender，判断标准没有变：每一个元素都要对叙事负责，装饰性的东西一律删掉。',
+    '同样的逻辑被我搬到了影像和模型里——先想清楚画面要说什么，再决定光从哪儿来、颜色压在哪个区段、镜头怎么走。工具从 CAD、SU、D5 换成了 Blender 和 VRoid，判断标准没有变：每一个元素都要对叙事负责，装饰性的东西一律删掉。',
   ],
 };

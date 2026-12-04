@@ -1,20 +1,32 @@
-import { profile, stats, skills, timeline, courses, statement } from '../data/archive';
+import { useState } from 'react';
+import { profile, stats, skills, register, courses, statement } from '../data/archive';
 
-// 时间轴节点的类型色
+// 登记表条目类型色
 const typeStyle = {
-  PROJECT: 'text-[#0ea5e9] border-[#0ea5e9]/30',
+  CLIENT: 'text-[#c8102e] border-[#c8102e]/40',
+  PROJECT: 'text-[#0ea5e9] border-[#0ea5e9]/40',
   PRACTICE: 'text-slate-500 border-slate-300',
   AWARD: 'text-[#c8102e] border-[#c8102e]/30',
   EDU: 'text-slate-400 border-slate-300',
 };
 
-function DotMark() {
+function Chevron({ open }) {
   return (
-    <span className="absolute -left-[4.5px] top-[6px] w-[9px] h-[9px] bg-white border border-slate-400 group-hover:border-[#c8102e] group-hover:bg-[#c8102e] transition-colors duration-300 z-10" />
+    <svg
+      className={`w-3 h-3 text-slate-300 group-hover:text-[#c8102e] transition-all duration-300 ${open ? 'rotate-90' : ''}`}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+    >
+      <path d="M9 5l7 7-7 7" />
+    </svg>
   );
 }
 
 export default function AboutMe() {
+  const [openIdx, setOpenIdx] = useState(-1);
+
   return (
     <section id="about" className="relative py-20 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 relative z-10">
@@ -80,20 +92,25 @@ export default function AboutMe() {
           </div>
         </div>
 
-        {/* ============ 四格计量 ============ */}
-        <div className="max-w-6xl mx-auto grid grid-cols-2 lg:grid-cols-4 border border-slate-300 divide-x divide-y lg:divide-y-0 divide-slate-200 mb-12">
-          {stats.map((s) => (
-            <div key={s.unit} className="group px-5 py-5 bg-white/40 hover:bg-white transition-colors duration-300">
+        {/* ============ 计量条 ============ */}
+        <div className="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-5 border border-slate-300 divide-x divide-y md:divide-y-0 divide-slate-200 mb-12">
+          {stats.map((s, idx) => (
+            <div
+              key={s.unit}
+              className={`group px-4 py-5 bg-white/40 hover:bg-white transition-colors duration-300 ${
+                idx === stats.length - 1 && stats.length % 2 === 1 ? 'col-span-2 md:col-span-1' : ''
+              }`}
+            >
               <div className="flex items-baseline gap-1.5">
                 <span className="font-sans font-black text-3xl text-[#c8102e] leading-none tabular-nums">
                   {s.value}
                 </span>
-                <span className="font-mono text-[9px] tracking-[0.15em] text-slate-400 uppercase">
+                <span className="font-mono text-[9px] tracking-[0.12em] text-slate-400 uppercase">
                   {s.unit}
                 </span>
               </div>
               <p className="mt-3 text-[11px] font-bold text-slate-800">{s.label}</p>
-              <p className="text-[10px] font-light text-slate-400 mt-0.5">{s.desc}</p>
+              <p className="text-[10px] font-light text-slate-400 mt-0.5 leading-snug">{s.desc}</p>
             </div>
           ))}
         </div>
@@ -103,67 +120,69 @@ export default function AboutMe() {
           {/* 左：能力 + 课程 + 联络 */}
           <aside className="lg:col-span-4">
             <div className="space-y-8 lg:sticky lg:top-20">
-            <div>
-              <h3 className="font-mono text-[9px] font-bold tracking-[0.2em] text-slate-900 uppercase pb-3 border-b border-slate-300 flex items-center justify-between">
-                <span>CAPABILITY / 能力矩阵</span>
-                <span className="text-slate-300 font-normal">04 GROUPS</span>
-              </h3>
-
-              <div className="mt-5 space-y-5">
-                {skills.map((g) => (
-                  <div key={g.group}>
-                    <p className="font-mono text-[8px] tracking-[0.16em] text-[#c8102e] uppercase mb-2 flex items-center gap-1.5">
-                      <span className="w-2 h-[1px] bg-[#c8102e]/60" />
-                      {g.group}
-                    </p>
-                    <div className="flex flex-wrap gap-1.5">
-                      {g.items.map((it) => (
-                        <span
-                          key={it}
-                          className="px-2 py-1 border border-slate-200 bg-white text-[10px] text-slate-600 hover:border-slate-400 hover:text-slate-900 transition-colors duration-200 cursor-default"
-                        >
-                          {it}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <h3 className="font-mono text-[9px] font-bold tracking-[0.2em] text-slate-900 uppercase pb-3 border-b border-slate-300">
-                CORE CURRICULUM / 核心课程
-              </h3>
-              <p className="mt-4 text-[11px] leading-[1.9] text-slate-500 font-light">
-                {courses.map((c, i) => (
-                  <span key={c}>
-                    {c}
-                    {i < courses.length - 1 && <span className="text-slate-300 mx-1">/</span>}
+              <div>
+                <h3 className="font-mono text-[9px] font-bold tracking-[0.2em] text-slate-900 uppercase pb-3 border-b border-slate-300 flex items-center justify-between">
+                  <span>CAPABILITY / 能力矩阵</span>
+                  <span className="text-slate-300 font-normal">
+                    {String(skills.length).padStart(2, '0')} GROUPS
                   </span>
-                ))}
-              </p>
-            </div>
+                </h3>
 
-            <div className="border border-slate-200 bg-slate-50/60 px-4 py-4">
-              <p className="font-mono text-[7px] tracking-[0.18em] text-slate-400 uppercase mb-3">
-                CONTACT / 联络
-              </p>
-              <a
-                href={`mailto:${profile.email}`}
-                className="block font-mono text-[11px] text-slate-700 hover:text-[#c8102e] transition-colors truncate"
-              >
-                {profile.email}
-              </a>
-              <p className="font-mono text-[11px] text-slate-500 mt-1.5">{profile.phone}</p>
-            </div>
+                <div className="mt-5 space-y-5">
+                  {skills.map((g) => (
+                    <div key={g.group}>
+                      <p className="font-mono text-[8px] tracking-[0.16em] text-[#c8102e] uppercase mb-2 flex items-center gap-1.5">
+                        <span className="w-2 h-[1px] bg-[#c8102e]/60" />
+                        {g.group}
+                      </p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {g.items.map((it) => (
+                          <span
+                            key={it}
+                            className="px-2 py-1 border border-slate-200 bg-white text-[10px] text-slate-600 hover:border-slate-400 hover:text-slate-900 transition-colors duration-200 cursor-default"
+                          >
+                            {it}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <h3 className="font-mono text-[9px] font-bold tracking-[0.2em] text-slate-900 uppercase pb-3 border-b border-slate-300">
+                  CORE CURRICULUM / 核心课程
+                </h3>
+                <p className="mt-4 text-[11px] leading-[1.9] text-slate-500 font-light">
+                  {courses.map((c, i) => (
+                    <span key={c}>
+                      {c}
+                      {i < courses.length - 1 && <span className="text-slate-300 mx-1">/</span>}
+                    </span>
+                  ))}
+                </p>
+              </div>
+
+              <div className="border border-slate-200 bg-slate-50/60 px-4 py-4">
+                <p className="font-mono text-[7px] tracking-[0.18em] text-slate-400 uppercase mb-3">
+                  CONTACT / 联络
+                </p>
+                <a
+                  href={`mailto:${profile.email}`}
+                  className="block font-mono text-[11px] text-slate-700 hover:text-[#c8102e] transition-colors truncate"
+                >
+                  {profile.email}
+                </a>
+                <p className="font-mono text-[11px] text-slate-500 mt-1.5">{profile.phone}</p>
+              </div>
             </div>
           </aside>
 
-          {/* 右：陈述 + 时间轴 */}
+          {/* 右：陈述 + 登记表 */}
           <div className="lg:col-span-8">
             {/* 陈述 */}
-            <div className="relative pl-6 border-l-2 border-[#c8102e]/70 mb-12">
+            <div className="relative pl-6 border-l-2 border-[#c8102e]/70 mb-10">
               <span className="absolute -left-[5px] top-0 w-2 h-2 bg-[#c8102e]" />
               <p className="font-mono text-[8px] tracking-[0.2em] text-[#c8102e] uppercase mb-3">
                 STATEMENT / 工作方法
@@ -180,75 +199,102 @@ export default function AboutMe() {
               </div>
             </div>
 
-            {/* 时间轴 */}
+            {/* 登记表 */}
             <div>
-              <div className="flex items-center justify-between pb-3 border-b border-slate-300 mb-0">
+              <div className="flex items-center justify-between pb-3">
                 <h3 className="font-mono text-[9px] font-bold tracking-[0.2em] text-slate-900 uppercase">
-                  TIMELINE / 时间轴
+                  REGISTER / 履历登记
                 </h3>
                 <span className="font-mono text-[8px] tracking-[0.15em] text-slate-400 uppercase">
-                  2022 → 2026
+                  2022 → 2026 · 点击展开
                 </span>
               </div>
 
-              <div className="relative border-l border-slate-200 ml-[3px] pl-7">
-                {timeline.map((item, idx) => (
-                  <div
-                    key={`${item.date}-${item.title}`}
-                    className={`group relative py-5 ${idx !== timeline.length - 1 ? 'border-b border-dashed border-slate-200' : ''}`}
-                  >
-                    <DotMark />
+              <div className="border border-slate-300 bg-white/50">
+                {/* 表头（桌面端） */}
+                <div className="hidden md:grid grid-cols-[76px_74px_1fr_16px] gap-3 px-4 py-2 border-b border-slate-300 bg-slate-50">
+                  <span className="font-mono text-[7px] tracking-[0.18em] text-slate-400 uppercase">DATE</span>
+                  <span className="font-mono text-[7px] tracking-[0.18em] text-slate-400 uppercase">TYPE</span>
+                  <span className="font-mono text-[7px] tracking-[0.18em] text-slate-400 uppercase">ENTRY</span>
+                  <span />
+                </div>
 
-                    <div className="flex items-start justify-between gap-4">
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center gap-2 mb-1.5 flex-wrap">
-                          <span className="font-mono text-[10px] font-bold tracking-[0.1em] text-slate-500 tabular-nums">
+                {register.map((item, i) => {
+                  const hasDetail = (item.points && item.points.length > 0) || item.href;
+                  const open = openIdx === i;
+
+                  return (
+                    <div
+                      key={`${item.date}-${item.title}`}
+                      className={`border-b border-slate-200 last:border-b-0 ${open ? 'bg-white' : 'hover:bg-white/70'} transition-colors duration-200`}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => hasDetail && setOpenIdx(open ? -1 : i)}
+                        className={`w-full text-left px-4 py-3 group ${hasDetail ? 'cursor-pointer' : 'cursor-default'}`}
+                      >
+                        <div className="flex items-start gap-3 md:grid md:grid-cols-[76px_74px_1fr_16px] md:items-center md:gap-x-3">
+                          {/* 日期 */}
+                          <span className="font-mono text-[10px] font-bold text-slate-500 tabular-nums tracking-wide shrink-0 pt-[2px] md:pt-0">
                             {item.date}
                           </span>
+
+                          {/* 类型（桌面） */}
                           <span
-                            className={`font-mono text-[7px] tracking-[0.15em] uppercase px-1.5 py-[1px] border ${typeStyle[item.type]}`}
+                            className={`hidden md:inline-block font-mono text-[7px] tracking-[0.14em] uppercase px-1.5 py-[1px] border w-fit ${typeStyle[item.type]}`}
                           >
                             {item.type}
                           </span>
+
+                          {/* 条目 */}
+                          <div className="min-w-0 flex-1 flex flex-col md:flex-row md:items-baseline md:gap-2">
+                            <span className="md:hidden font-mono text-[7px] tracking-[0.14em] uppercase text-slate-300 mb-0.5">
+                              {item.type}
+                            </span>
+                            <span className="text-[12.5px] font-bold text-slate-900 group-hover:text-[#c8102e] transition-colors duration-200">
+                              {item.title}
+                            </span>
+                            <span className="font-mono text-[8px] tracking-[0.1em] text-slate-400 uppercase mt-0.5 md:mt-0 md:truncate">
+                              {item.org}
+                            </span>
+                          </div>
+
+                          {/* 展开箭头 */}
+                          <span className="shrink-0 pt-[2px] md:pt-0">
+                            {hasDetail ? <Chevron open={open} /> : null}
+                          </span>
                         </div>
+                      </button>
 
-                        <h4 className="text-[13px] font-bold text-slate-900 leading-snug group-hover:text-[#c8102e] transition-colors duration-300">
-                          {item.title}
-                        </h4>
-                        <p className="font-mono text-[8px] tracking-[0.12em] text-slate-400 uppercase mt-1">
-                          {item.org}
-                        </p>
-
-                        {item.points && (
-                          <ul className="mt-2.5 space-y-1.5">
-                            {item.points.map((pt, i) => (
-                              <li key={i} className="text-[11px] leading-relaxed font-light text-slate-500 flex gap-2">
-                                <span className="text-slate-300 shrink-0">—</span>
-                                <span>{pt}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        )}
-
-                        {item.href && (
-                          <a
-                            href={item.href}
-                            className="inline-flex items-center gap-1 mt-2.5 font-mono text-[8px] tracking-[0.15em] uppercase text-slate-400 hover:text-[#c8102e] transition-colors"
-                          >
-                            {item.linkText}
-                            <svg className="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                              <path d="M5 12h14M12 5l7 7-7 7" />
-                            </svg>
-                          </a>
-                        )}
-                      </div>
-
-                      <span className="font-mono text-[8px] text-slate-300 tabular-nums shrink-0 pt-1">
-                        {String(timeline.length - idx).padStart(2, '0')}
-                      </span>
+                      {/* 展开详情 */}
+                      {open && hasDetail && (
+                        <div className="px-4 pb-4 md:pl-[166px]">
+                          {item.points && (
+                            <ul className="space-y-1.5">
+                              {item.points.map((pt, k) => (
+                                <li key={k} className="text-[11px] leading-relaxed font-light text-slate-500 flex gap-2">
+                                  <span className="text-slate-300 shrink-0">—</span>
+                                  <span>{pt}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                          {item.href && (
+                            <a
+                              href={item.href}
+                              className="inline-flex items-center gap-1 mt-2.5 font-mono text-[8px] tracking-[0.15em] uppercase text-slate-400 hover:text-[#c8102e] transition-colors"
+                            >
+                              {item.linkText}
+                              <svg className="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                                <path d="M5 12h14M12 5l7 7-7 7" />
+                              </svg>
+                            </a>
+                          )}
+                        </div>
+                      )}
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           </div>
