@@ -19,13 +19,13 @@ export const cgProjects = [
     subtitle: 'HOLLOW KNIGHT · FAN SCENE',
     year: '2026',
     runtime: '10s LOOP',
-    tagline: '为《空洞骑士》的圣巢意象重造一处地下洞窟：冷青色晶体、被雾切碎的光柱，和一圈压到近乎全黑的岩壁剪影。',
+    tagline: '小骑士停在洞口，骨钉指向光来的方向：冷青色晶体、被雾切碎的光柱，和一圈压到近乎全黑的岩壁剪影。',
     description:
       '整个场景围绕「光如何穿过雾」来搭。主光从洞顶斜插下来，体积雾把光束本身变成可见的实体；岩壁刻意压暗，只留边缘的冷色反光，视线被强行收束到中央那片发亮的晶体上。\n\n色彩压在青、蓝、紫的低饱和区段里，避免互相打架，只在光源附近保留一点暖色，作为画面里唯一的温度锚点。中央水面把光再反射一次，让底部不至于死黑。',
     highlights: [
       '体积雾中的斜向光柱，画面的唯一叙事线索',
+      '小骑士与骨钉作为前景比例参照',
       '前景岩壁剪影压暗，制造洞窟的包裹感',
-      '青蓝低饱和主调，仅光源处保留暖色',
       '10 秒循环镜头，机位缓慢推进'
     ],
     cover: '/cg/hk/cover.jpg',
@@ -33,8 +33,30 @@ export const cgProjects = [
     gallery: []
   },
   {
-    id: 'storm',
+    id: 'hornet',
     code: 'SHOT_002',
+    kind: 'SCENE',
+    kindCn: '角色 / 场景',
+    title: '大黄蜂',
+    subtitle: 'HORNET · GREENPATH',
+    year: '2026',
+    runtime: '10s LOOP',
+    tagline: '圣巢的另一面：绿色洞窟里的大黄蜂靠着石墙，红色披风是整片冷绿里唯一的暖色。',
+    description:
+      '和《圣巢》刻意做成对照组——同一个世界观，完全不同的色彩逻辑。这里把主调压到墨绿与青绿之间，只允许披风和身后的红绸出现红色，让角色在一整片绿里被一眼认出来。\n\n光是散射的：没有明确的硬光方向，靠墙面的青苔色反光和空中漂浮的暖黄光点撑起体积。角色被安排在画面偏左，右侧留出绿雾，给视线一个可以呼吸的地方。',
+    highlights: [
+      '墨绿主调 + 唯一红色披风，角色识别度优先',
+      '无硬光源，靠青苔反光与漂浮光点撑起体积',
+      '角色偏左构图，右侧留绿雾作呼吸空间',
+      '10 秒循环镜头，缓慢环绕'
+    ],
+    cover: '/cg/hornet/cover.jpg',
+    video: '/cg/hornet/loop.mp4',
+    gallery: ['/cg/hornet/g1.jpg', '/cg/hornet/g2.jpg']
+  },
+  {
+    id: 'storm',
+    code: 'SHOT_003',
     kind: 'SCENE',
     kindCn: '电影感场景',
     title: '海洋风暴 · 灯塔',
@@ -56,7 +78,7 @@ export const cgProjects = [
   },
   {
     id: 'dream',
-    code: 'SHOT_003',
+    code: 'SHOT_004',
     kind: 'SCENE',
     kindCn: '梦核氛围',
     title: '梦核走廊',
@@ -78,29 +100,29 @@ export const cgProjects = [
   },
   {
     id: 'nebula',
-    code: 'SHOT_004',
+    code: 'SHOT_005',
     kind: 'FX',
     kindCn: '特效 / 宇宙',
-    title: '卡冈图雅',
-    subtitle: 'GARGANTUA · BLACK HOLE',
+    title: '黑洞',
+    subtitle: 'BLACK HOLE · LENSING STUDY',
     year: '2026',
-    runtime: 'STILL',
-    tagline: '一次对《星际穿越》黑洞的复现练习：吸积盘被引力弯折成环，光绕着视界走了一圈才逃出来。',
+    runtime: '5s AI MOTION',
+    tagline: '一个纯粹的黑洞：吸积盘被引力弯折成环，光绕着视界走一圈才逃出来。',
     description:
-      '画面的核心是那圈「不合物理直觉」的光环——吸积盘本该只是一个扁平的环，但在强引力场里被弯折，从视界上方和下方同时绕回来，形成一个套在黑洞外面的完整圆环。\n\n材质上走灰阶颗粒，模拟高温等离子体的质感，亮度由内向外衰减，视界边缘保持绝对锐利的黑。背景近乎纯黑，只留极微弱的星尘，避免抢戏。',
+      '这张图的核心是那圈「不合物理直觉」的光环——吸积盘本该只是一个扁平的环，但在强引力场里被弯折，从视界上方和下方同时绕回来，形成一个套在黑洞外面的完整圆环。\n\n材质上走灰阶颗粒，模拟高温等离子体的质感，亮度由内向外衰减，视界边缘保持绝对锐利的黑。背景近乎纯黑，只留极微弱的星尘，避免抢戏。',
     highlights: [
       '吸积盘被引力弯折，绕到视界上下方形成完整光环',
       '视界边缘绝对锐利，形成视觉锚点',
       '灰阶颗粒材质模拟高温等离子体',
-      '背景纯黑，仅保留极弱星尘'
+      '动态版本由 AI 补间生成，吸积盘缓慢自转'
     ],
     cover: '/cg/nebula/cover.jpg',
-    video: null,
+    video: '/cg/nebula/loop.mp4',
     gallery: ['/cg/nebula/g1.jpg', '/cg/nebula/g2.jpg']
   },
   {
     id: 'jungle',
-    code: 'SHOT_005',
+    code: 'SHOT_006',
     kind: 'SCENE',
     kindCn: '风格化 / 平涂',
     title: '风格化丛林',
@@ -122,13 +144,13 @@ export const cgProjects = [
   },
   {
     id: 'metro',
-    code: 'SHOT_006',
+    code: 'SHOT_007',
     kind: 'SCENE',
     kindCn: '超现实 / 室内',
     title: '花海地铁',
     subtitle: 'SUBWAY IN BLOOM',
     year: '2026',
-    runtime: 'STILL',
+    runtime: '5s AI MOTION',
     tagline: '一节被植物接管的地铁车厢：地板长满花，窗外过曝成一片白，灯还亮着，人已经不在了。',
     description:
       '冲突来自两组对立——工业化的车厢结构（扶手、拉环、灯带、座椅）与有机的植物蔓延。植物沿座椅接缝、地板缝隙向外生长，而不是随意撒在地面，暗示这里荒废已久。\n\n光线做成「车厢内暖白灯带 + 车窗外过曝冷白」的双光源，靠窗那一侧几乎烧成白色，整个车厢像被泡在一张过曝的照片里，这也是超现实感的主要来源。',
@@ -136,15 +158,15 @@ export const cgProjects = [
       '工业结构与有机植物的直接对撞',
       '植物沿结构缝隙生长，暗示时间跨度',
       '车内暖白灯带 vs 窗外过曝冷白',
-      '低机位纵深构图，强化隧道感'
+      '动态版本由 AI 补间生成，镜头缓慢前推'
     ],
     cover: '/cg/metro/cover.jpg',
-    video: null,
+    video: '/cg/metro/loop.mp4',
     gallery: ['/cg/metro/g1.jpg', '/cg/metro/g2.jpg']
   },
   {
     id: 'life',
-    code: 'SHOT_007',
+    code: 'SHOT_008',
     kind: 'PRODUCT',
     kindCn: '产品动画',
     title: '数字生命卡',
@@ -166,7 +188,7 @@ export const cgProjects = [
   },
   {
     id: 'cola',
-    code: 'SHOT_008',
+    code: 'SHOT_009',
     kind: 'PRODUCT',
     kindCn: '三渲二 / 产品',
     title: '可乐杯',
