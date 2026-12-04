@@ -22,6 +22,7 @@ export default function Header() {
     { name: 'ARCHIVE / 履 历', href: '#about' },
     { name: 'PORTFOLIO / 作 品', href: '#projects' },
     { name: 'MOTION / 影 像', href: '#motion' },
+    { name: 'AVATAR / 形 象', href: '#avatar' },
     { name: 'CONTACT / 联 络', href: '#contact' },
   ];
 

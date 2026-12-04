@@ -50,7 +50,7 @@ export default function HeroSection() {
               Rationalism.
             </span>
             <span className="font-mono text-[9px] sm:text-[10px] tracking-[0.25em] uppercase text-slate-400 mt-4 pl-[0.1em] block">
-              空间理性主义 · 环境设计探索 / 崔金林
+              空间理性主义 / SPATIAL × MOTION · 崔金林
             </span>
           </h1>
 
@@ -69,7 +69,7 @@ export default function HeroSection() {
               PHILOSOPHICAL STATEMENT / 核心设计哲学
             </span>
             <p className="font-serif text-sm leading-relaxed italic text-slate-600">
-              “立足于存量城市更新时代，我致力于以理性的工具为微观社区公共空间注入弹性与系统韧性。在实践中，我习惯采用<strong className="text-slate-900 font-normal not-italic border-b border-[#c8102e]/40 pb-[2px]">“问题诊断—韧性对应—空间转译—可持续设计”</strong>的四阶逻辑，将宏观指标转译为日常可感知、低门槛、高认同的日常空间语言。”
+              “我做的事只有一件：<strong className="text-slate-900 font-normal not-italic border-b border-[#c8102e]/40 pb-[2px]">把模糊的问题翻译成看得见的东西</strong>。空间里，它变成气候、人流与可停留的角落；影像里，它变成光从哪儿来、颜色压在哪一段、镜头怎么走。前者交给图纸与装配节点落地，后者交给 Blender 让它动起来——工具一直在换，判断标准没变：每一个元素都要对叙事负责。”
             </p>
           </div>
 

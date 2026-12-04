@@ -4,6 +4,7 @@ import HeroSection from './components/HeroSection';
 import AboutMe from './components/AboutMe';
 import Projects from './components/Projects';
 import CgShowcase from './components/CgShowcase';
+import AvatarSection from './components/AvatarSection';
 import ContactForm from './components/ContactForm';
 import Footer from './components/Footer';
 import ClickEffect from './components/ClickEffect';
@@ -44,6 +45,9 @@ function App() {
 
       {/* CG / Blender 影像实验室 */}
       <CgShowcase />
+
+      {/* 个人虚拟形象（可交互 3D） */}
+      <AvatarSection />
 
       {/* 联系表单 */}
       <ContactForm />
