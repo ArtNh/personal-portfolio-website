@@ -3,6 +3,7 @@ import Header from './components/Header';
 import HeroSection from './components/HeroSection';
 import AboutMe from './components/AboutMe';
 import Projects from './components/Projects';
+import CgShowcase from './components/CgShowcase';
 import ContactForm from './components/ContactForm';
 import Footer from './components/Footer';
 import ClickEffect from './components/ClickEffect';
@@ -41,10 +42,8 @@ function App() {
       {/* 项目展示中心 */}
       <Projects />
 
-      {/* 理性分隔线 */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="h-[1px] w-full bg-slate-200"></div>
-      </div>
+      {/* CG / Blender 影像实验室 */}
+      <CgShowcase />
 
       {/* 联系表单 */}
       <ContactForm />

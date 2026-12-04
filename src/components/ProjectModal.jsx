@@ -99,7 +99,7 @@ export default function ProjectModal({ project, onClose }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-10 bg-white/90 backdrop-blur-md animate-fade-in-up">
+    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-6 md:p-10 bg-white/90 backdrop-blur-md animate-fade-in-up">
       {/* 弹窗框：改用直角边框，瑞士极简风 */}
       <div
         ref={modalRef}

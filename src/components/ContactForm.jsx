@@ -65,7 +65,7 @@ export default function ContactForm() {
         {/* 板块头部 */}
         <div className="text-center mb-16">
           <h2 className="font-display font-extrabold text-3xl sm:text-4xl tracking-tight uppercase">
-            02 CONTACT / <span className="text-primary serif-heading font-medium italic lowercase">建立联络</span>
+            03 CONTACT / <span className="text-primary serif-heading font-medium italic lowercase">建立联络</span>
           </h2>
           <div className="w-16 h-[1px] bg-primary mx-auto mt-4"></div>
           <p className="mt-4 max-w-xl mx-auto font-mono text-[9px] tracking-widest uppercase opacity-60">

@@ -1,0 +1,189 @@
+// CG / Blender 影像作品数据
+// 图片与视频位于 public/cg/<id>/ 下，由 ffmpeg 统一压制导出（封面 1600px / 视频 720p 无声循环）
+// 文案只描述画面里真实存在的东西，不编造制作流程
+
+export const cgCategories = [
+  { key: 'ALL', label: 'ALL / 全部影像' },
+  { key: 'SCENE', label: 'SCENE / 场景' },
+  { key: 'FX', label: 'FX / 特效' },
+  { key: 'PRODUCT', label: 'PRODUCT / 产品' },
+];
+
+export const cgProjects = [
+  {
+    id: 'hk',
+    code: 'SHOT_001',
+    kind: 'SCENE',
+    kindCn: '风格化场景',
+    title: '圣巢',
+    subtitle: 'HOLLOW KNIGHT · FAN SCENE',
+    year: '2026',
+    runtime: '10s LOOP',
+    tagline: '为《空洞骑士》的圣巢意象重造一处地下洞窟：冷青色晶体、被雾切碎的光柱，和一圈压到近乎全黑的岩壁剪影。',
+    description:
+      '整个场景围绕「光如何穿过雾」来搭。主光从洞顶斜插下来，体积雾把光束本身变成可见的实体；岩壁刻意压暗，只留边缘的冷色反光，视线被强行收束到中央那片发亮的晶体上。\n\n色彩压在青、蓝、紫的低饱和区段里，避免互相打架，只在光源附近保留一点暖色，作为画面里唯一的温度锚点。中央水面把光再反射一次，让底部不至于死黑。',
+    highlights: [
+      '体积雾中的斜向光柱，画面的唯一叙事线索',
+      '前景岩壁剪影压暗，制造洞窟的包裹感',
+      '青蓝低饱和主调，仅光源处保留暖色',
+      '10 秒循环镜头，机位缓慢推进'
+    ],
+    cover: '/cg/hk/cover.jpg',
+    video: '/cg/hk/loop.mp4',
+    gallery: []
+  },
+  {
+    id: 'storm',
+    code: 'SHOT_002',
+    kind: 'SCENE',
+    kindCn: '电影感场景',
+    title: '海洋风暴 · 灯塔',
+    subtitle: 'OCEAN STORM · LIGHTHOUSE',
+    year: '2026',
+    runtime: '10s LOOP',
+    tagline: '一场没有尽头的风暴，海面上只剩一盏还在亮的灯——全片只靠一个光源撑住画面。',
+    description:
+      '构图用的是电影里的「孤点」手法：画面绝大部分交给翻涌的暗色海面和低压云层，唯一的高光是一盏橙色灯塔。为了不让暗部糊死，海面保留了大量的高频反光，让观众能读出浪的走向。\n\n雨与雾越靠近镜头越稀薄，保证前景不遮挡主体。整体色调压到接近单色，暖色只允许出现在灯塔周围。',
+    highlights: [
+      '单光源构图：一盏灯对抗整片黑暗',
+      '海面保留高频反光，暗部不死黑',
+      '近景雨雾稀薄化，不遮挡主体',
+      '近乎单色的冷调，暖光只在灯塔周围'
+    ],
+    cover: '/cg/storm/cover.jpg',
+    video: '/cg/storm/loop.mp4',
+    gallery: ['/cg/storm/g1.jpg', '/cg/storm/g2.jpg']
+  },
+  {
+    id: 'dream',
+    code: 'SHOT_003',
+    kind: 'SCENE',
+    kindCn: '梦核氛围',
+    title: '梦核走廊',
+    subtitle: 'DREAMCORE · CORRIDOR',
+    year: '2026',
+    runtime: '10s LOOP',
+    tagline: '一条不该存在的旅馆走廊：地板积着水，壁纸发黄，灯管永远在闪。',
+    description:
+      '梦核（Dreamcore）的核心不是恐怖，而是「熟悉得不对劲」。踢脚线、门把手、消防指示灯都按真实旅馆的尺度来，再用三处细节把它推向失真：积水的高度不合常理、壁纸图案过于规整地重复、走廊尽头那扇门怎么看都太远。\n\n灯光只用了几盏低色温点光源和一盏闪烁的灯管，靠明暗节奏制造不安。积水把整条走廊倒映一遍，让画面自己长出第二层空间。',
+    highlights: [
+      '真实尺度搭建，靠细节失真制造异样感',
+      '地面积水倒影，扩展出第二层空间',
+      '低色温点光 + 闪烁灯管，用明暗节奏制造不安',
+      '纵深透视刻意拉长，尽头永远走不到'
+    ],
+    cover: '/cg/dream/cover.jpg',
+    video: '/cg/dream/loop.mp4',
+    gallery: ['/cg/dream/g1.jpg']
+  },
+  {
+    id: 'nebula',
+    code: 'SHOT_004',
+    kind: 'FX',
+    kindCn: '特效 / 宇宙',
+    title: '卡冈图雅',
+    subtitle: 'GARGANTUA · BLACK HOLE',
+    year: '2026',
+    runtime: 'STILL',
+    tagline: '一次对《星际穿越》黑洞的复现练习：吸积盘被引力弯折成环，光绕着视界走了一圈才逃出来。',
+    description:
+      '画面的核心是那圈「不合物理直觉」的光环——吸积盘本该只是一个扁平的环，但在强引力场里被弯折，从视界上方和下方同时绕回来，形成一个套在黑洞外面的完整圆环。\n\n材质上走灰阶颗粒，模拟高温等离子体的质感，亮度由内向外衰减，视界边缘保持绝对锐利的黑。背景近乎纯黑，只留极微弱的星尘，避免抢戏。',
+    highlights: [
+      '吸积盘被引力弯折，绕到视界上下方形成完整光环',
+      '视界边缘绝对锐利，形成视觉锚点',
+      '灰阶颗粒材质模拟高温等离子体',
+      '背景纯黑，仅保留极弱星尘'
+    ],
+    cover: '/cg/nebula/cover.jpg',
+    video: null,
+    gallery: ['/cg/nebula/g1.jpg', '/cg/nebula/g2.jpg']
+  },
+  {
+    id: 'jungle',
+    code: 'SHOT_005',
+    kind: 'SCENE',
+    kindCn: '风格化 / 平涂',
+    title: '风格化丛林',
+    subtitle: 'STYLIZED JUNGLE · FLAT SHADING',
+    year: '2026',
+    runtime: '8s LOOP',
+    tagline: '把一整片热带植物压成色块：没有渐变、没有贴图，只有三四个明度的绿和一点橘。',
+    description:
+      '这是对「平涂」最直接的一次实验。所有植物只有两到三个明度层级——受光面、背光面、接触阴影，边界干净利落，不允许出现写实渲染里那种柔和过渡。色彩收窄到青绿、墨绿、灰蓝三个区间，只在花苞上放一点暖橘，作为全画面唯一的跳色。\n\n纵深靠「叶片互相遮挡」堆出来，而不是靠景深虚化：前景用大面积深色叶片压边，中景保留细节最密的区域，背景逐渐简化成纯色块。',
+    highlights: [
+      '两到三级明度，拒绝柔和过渡',
+      '青绿 / 墨绿 / 灰蓝三区间收色，橘色花苞是唯一跳色',
+      '靠叶片遮挡造纵深，不依赖景深',
+      '8 秒循环镜头，缓慢横移'
+    ],
+    cover: '/cg/jungle/cover.jpg',
+    video: '/cg/jungle/loop.mp4',
+    gallery: ['/cg/jungle/g1.jpg', '/cg/jungle/g2.jpg']
+  },
+  {
+    id: 'metro',
+    code: 'SHOT_006',
+    kind: 'SCENE',
+    kindCn: '超现实 / 室内',
+    title: '花海地铁',
+    subtitle: 'SUBWAY IN BLOOM',
+    year: '2026',
+    runtime: 'STILL',
+    tagline: '一节被植物接管的地铁车厢：地板长满花，窗外过曝成一片白，灯还亮着，人已经不在了。',
+    description:
+      '冲突来自两组对立——工业化的车厢结构（扶手、拉环、灯带、座椅）与有机的植物蔓延。植物沿座椅接缝、地板缝隙向外生长，而不是随意撒在地面，暗示这里荒废已久。\n\n光线做成「车厢内暖白灯带 + 车窗外过曝冷白」的双光源，靠窗那一侧几乎烧成白色，整个车厢像被泡在一张过曝的照片里，这也是超现实感的主要来源。',
+    highlights: [
+      '工业结构与有机植物的直接对撞',
+      '植物沿结构缝隙生长，暗示时间跨度',
+      '车内暖白灯带 vs 窗外过曝冷白',
+      '低机位纵深构图，强化隧道感'
+    ],
+    cover: '/cg/metro/cover.jpg',
+    video: null,
+    gallery: ['/cg/metro/g1.jpg', '/cg/metro/g2.jpg']
+  },
+  {
+    id: 'life',
+    code: 'SHOT_007',
+    kind: 'PRODUCT',
+    kindCn: '产品动画',
+    title: '数字生命卡',
+    subtitle: 'THE WANDERING EARTH · LIFECARD',
+    year: '2026',
+    runtime: '9s LOOP',
+    tagline: '《流浪地球》数字生命卡的产品演绎：结构炸开展示、金属拉丝，一束斜光切过暗场。',
+    description:
+      '一次完整的产品表达流程：从结构拆解（分件悬浮的爆炸图）到材质（拉丝金属、磨砂塑料、丝印字符），再到影棚布光与镜头调度。\n\n布光走暗场棚拍路线：一束硬光从右后方切进来，勾出金属边缘的高光，其余部分交给冷灰色的环境反射。背景用深青到黑的渐变，让产品像悬浮在真空里。',
+    highlights: [
+      '分件悬浮的爆炸图式结构展示',
+      '拉丝金属 / 磨砂塑料 / 丝印字符的材质对比',
+      '硬光切边，金属高光成为画面骨架',
+      '深青到黑的渐变背景，制造悬浮感'
+    ],
+    cover: '/cg/life/cover.jpg',
+    video: '/cg/life/loop.mp4',
+    gallery: []
+  },
+  {
+    id: 'cola',
+    code: 'SHOT_008',
+    kind: 'PRODUCT',
+    kindCn: '三渲二 / 产品',
+    title: '可乐杯',
+    subtitle: 'TOON SHADED CUP',
+    year: '2026',
+    runtime: '7s LOOP',
+    tagline: '把一只纸杯做成漫画：网点阴影、硬边高光、一条长长的硬投影。',
+    description:
+      '三渲二的难点不在「卡通」，而在「克制」。这只杯子的明暗只有三个区——受光、明暗交界、暗部，交界处用网点过渡而不是渐变；高光是条硬边白线，投影是一整块纯色，边缘干净。\n\n背景用大面积正红压住画面，杯子本身保持近乎无彩的灰白，红色只作为背景存在，不污染主体。',
+    highlights: [
+      '网点阴影替代渐变过渡',
+      '硬边高光 + 纯色硬投影',
+      '正红背景与灰白主体的强对比',
+      '7 秒循环，旋转展示'
+    ],
+    cover: '/cg/cola/cover.jpg',
+    video: '/cg/cola/loop.mp4',
+    gallery: ['/cg/cola/g1.jpg']
+  }
+];

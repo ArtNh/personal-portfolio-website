@@ -83,6 +83,14 @@ export default function AboutMe() {
         { name: 'Midjourney', score: 8, level: 'ADVANCED' },
         { name: 'After Effects', score: 7, level: 'ADVANCED' },
       ]
+    },
+    {
+      title: 'CG & NPR / 三维影像',
+      items: [
+        { name: 'Blender', score: 9, level: 'MASTER' },
+        { name: '三渲二 / Toon Shading', score: 8, level: 'ADVANCED' },
+        { name: '绑定 / Rigging', score: 7, level: 'ADVANCED' },
+      ]
     }
   ];
 
