@@ -13,7 +13,7 @@ export default function GlobalRuler() {
         {ticks.map((_, idx) => (
           <div
             key={idx}
-            className="w-4 flex flex-col items-start justify-start font-mono text-[6px] text-slate-400/80"
+            className="w-4 flex flex-col items-start justify-start font-mono text-[9px] text-slate-400/80"
             style={{ height: '120px' }}
           >
             {/* 刻度数值标签 */}
@@ -38,7 +38,7 @@ export default function GlobalRuler() {
         {ticks.map((_, idx) => (
           <div
             key={idx}
-            className="w-4 flex flex-col items-end justify-start font-mono text-[6px] text-slate-400/80"
+            className="w-4 flex flex-col items-end justify-start font-mono text-[9px] text-slate-400/80"
             style={{ height: '120px' }}
           >
             {/* 刻度数值标签 */}

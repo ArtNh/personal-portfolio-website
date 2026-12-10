@@ -11,6 +11,28 @@ export const cgCategories = [
 
 export const cgProjects = [
   {
+    id: 'orbital',
+    code: 'SHOT_010',
+    kind: 'SCENE',
+    kindCn: '硬表面 / 科幻场景',
+    title: '球形空间站',
+    subtitle: 'ORBITAL SHELL · STRUCTURE STUDY',
+    year: '2026',
+    runtime: '10s LOOP',
+    tagline: '一颗被整体包住的球壳：内壁铺满模块化舱体，半透明圆筒从中心捅出去，右侧只留一道大气层的蓝边。',
+    description:
+      '这张的难点在「尺度」——要让观众第一眼就读出这是一个大到能装下城市的内部空间，而不是一个球。做法是把视点压到贴近内壁的位置，让近处的舱体在画面里被夸张地拉大，远处沿球面收束，透视本身就把体积说出来。\n\n材质上刻意做两套语言：舱体是哑光的灰白金属，几乎不吃光，靠边缘的高光把结构线勾出来；中央圆筒是半透明的冷蓝，让背后的城市轮廓透过来，成为画面里唯一能看穿的地方。右侧留一道极窄的蓝色大气弧线和星点，用来交代「这是外面」。',
+    highlights: [
+      '视点贴近内壁，用透视本身交代尺度，不靠参照物',
+      '哑光灰白金属舱体 + 半透明冷蓝圆筒，两套材质语言',
+      '中央圆筒是唯一可透视区域，视线被强制收束',
+      '右侧窄条大气弧线，交代内外关系',
+    ],
+    cover: '/cg/orbital/cover.jpg',
+    video: '/cg/orbital/loop.mp4',
+    gallery: ['/cg/orbital/g1.jpg'],
+  },
+  {
     id: 'hk',
     code: 'SHOT_001',
     kind: 'SCENE',

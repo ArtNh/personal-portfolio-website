@@ -392,7 +392,7 @@ export default function ClickEffect() {
 
             {/* 6. 随机文字标注：随着点击的 labelDir 随机方向浮现飘移 */}
             <div
-              className="absolute font-mono text-[8px] tracking-wider text-slate-500/80 whitespace-nowrap bg-white/60 px-1 py-0.5 rounded backdrop-blur-[1px] border border-slate-100/80"
+              className="absolute font-mono text-[11.5px] tracking-wider text-slate-500/80 whitespace-nowrap bg-white/60 px-1 py-0.5 rounded backdrop-blur-[1px] border border-slate-100/80"
               style={{
                 '--dx-start': `${labelDir.dx}px`,
                 '--dy-start': `${labelDir.dy}px`,

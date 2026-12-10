@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>崔金林 · 简历 / CUI JIN-LIN · CV</title>
+<meta name="description" content="崔金林简历：环境设计 · Blender 风格化影像与三渲二。" />
+<style>
+  :root{
+    --ink:#16181d; --mid:#4a4f57; --soft:#6d727b; --line:#dcdfe4; --line-soft:#eceef1;
+    --red:#c8102e; --paper:#ffffff;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+    --serif:Georgia,"Songti SC","Noto Serif SC","STSong","SimSun",serif;
+    --mono:ui-monospace,"SF Mono","Cascadia Code",Consolas,"Courier New",monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#e9eaec;font-family:var(--sans);color:var(--ink);
+       -webkit-font-smoothing:antialiased;line-height:1.6;}
+  .toolbar{max-width:190mm;margin:16px auto 0;display:flex;justify-content:space-between;
+           align-items:center;gap:12px;font-family:var(--mono);font-size:11px;color:#5b6068;
+           letter-spacing:.08em;text-transform:uppercase}
+  .toolbar button{border:1px solid #b9bec6;background:#fff;padding:8px 14px;font-family:var(--mono);
+                  font-size:11px;letter-spacing:.1em;cursor:pointer;color:#2b2f36}
+  .toolbar button:hover{border-color:var(--red);color:var(--red)}
+
+  .sheet{
+    width:210mm; min-height:297mm; background:var(--paper); margin:14px auto 40px;
+    padding:14mm 15mm 12mm; position:relative; box-shadow:0 10px 40px rgba(20,22,26,.12);
+  }
+  /* 四角裁切标 */
+  .sheet::before,.sheet::after{content:"";position:absolute;width:10px;height:10px;border:1px solid #b9bec6}
+  .sheet::before{top:8mm;left:8mm;border-right:0;border-bottom:0}
+  .sheet::after{bottom:8mm;right:8mm;border-left:0;border-top:0}
+
+  header{border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:14px}
+  .kick{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;
+        color:var(--soft);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .kick b{color:var(--red);font-weight:600}
+  h1{font-size:31px;font-weight:900;letter-spacing:-.02em;line-height:1.1;margin-top:6px}
+  h1 span{font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.14em;color:var(--soft);
+          margin-left:10px;vertical-align:2px}
+  .role{font-family:var(--serif);font-style:italic;font-size:13.5px;color:var(--red);margin-top:4px}
+  .contact{margin-top:8px;display:flex;flex-wrap:wrap;gap:4px 16px;font-family:var(--mono);
+           font-size:10.5px;color:var(--mid)}
+  .contact a{color:var(--mid);text-decoration:none}
+
+  .lead{font-size:12px;line-height:1.8;color:var(--mid);margin:12px 0 0}
+  .lead b{color:var(--ink);font-weight:600}
+
+  .grid{display:grid;grid-template-columns:1fr 62mm;gap:9mm;margin-top:14px}
+  h2{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;
+     color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:5px;margin-bottom:8px;
+     display:flex;justify-content:space-between}
+  h2 span{color:var(--soft);font-weight:400}
+
+  .item{padding:7px 0;border-bottom:1px solid var(--line-soft)}
+  .item:last-child{border-bottom:0}
+  .row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+  .t{font-size:12.5px;font-weight:700;letter-spacing:-.01em}
+  .d{font-family:var(--mono);font-size:9.5px;color:var(--soft);white-space:nowrap}
+  .sub{font-size:10.5px;color:var(--soft);margin-top:1px}
+  .desc{font-size:11px;line-height:1.7;color:var(--mid);margin-top:3px}
+  .tag{display:inline-block;font-family:var(--mono);font-size:9px;letter-spacing:.06em;
+       border:1px solid var(--line);padding:1px 5px;margin:3px 3px 0 0;color:var(--mid)}
+
+  .side .item{padding:6px 0}
+  .side .t{font-size:11px}
+  .kv{display:flex;gap:8px;font-size:10.5px;padding:4px 0;border-bottom:1px solid var(--line-soft)}
+  .kv i{font-style:normal;font-family:var(--mono);font-size:9px;color:var(--soft);
+        width:30px;flex:0 0 auto;letter-spacing:.06em;padding-top:2px}
+  .kv div{color:var(--mid);line-height:1.65}
+
+  footer{margin-top:14px;padding-top:8px;border-top:1px solid var(--line);
+         display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);
+         font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#9aa0a8}
+
+  @media (max-width: 820px){
+    body{background:#fff}
+    .toolbar{max-width:100%;margin:10px 12px 0;flex-direction:column;align-items:stretch;gap:8px}
+    .toolbar button{width:100%}
+    .sheet{width:100%;min-height:auto;margin:10px 0 24px;padding:18px 16px;
+           box-shadow:none;border:1px solid var(--line)}
+    .sheet::before,.sheet::after{display:none}
+    .grid{grid-template-columns:1fr;gap:6mm}
+    h1{font-size:26px}
+    h1 span{display:block;margin:4px 0 0;vertical-align:0}
+  }
+
+  @media print{
+    body{background:#fff}
+    .toolbar{display:none}
+    .sheet{width:auto;min-height:auto;margin:0;padding:0;box-shadow:none}
+    .sheet::before,.sheet::after{display:none}
+    @page{size:A4;margin:13mm 14mm}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <span>崔金林 · 简历 / CV · 2026.12</span>
+  <button onclick="window.print()">打印 / 存为 PDF（A4）</button>
+</div>
+
+<div class="sheet">
+  <header>
+    <div class="kick">
+      <span>ARCHIVE NO. AR-2201 · CURRICULUM VITAE</span>
+      <span><b>■</b> AVAILABLE · 可接单 / 求职中</span>
+    </div>
+    <h1>崔金林<span>CUI JIN-LIN</span></h1>
+    <p class="role">环境设计 · Blender 风格化影像 / 三渲二</p>
+    <div class="contact">
+      <span>a_cuijinlin@163.com</span>
+      <span>+86 188 0065 3441</span>
+      <span>陕西 · 汉中</span>
+      <span>陕西理工大学 艺术学院 · 环境设计 2022.09—2026.06</span>
+    </div>
+    <p class="lead">
+      环境设计本科，<b>先诊断问题，再决定形式</b>：空间里落到气候、人流与可停留的角落；
+      影像里落到光从哪来、颜色压在哪一段、镜头怎么走。作品集包含 5 个空间项目、10 张交付图版，
+      以及 9 件 Blender 场景 / 特效 / 产品影像。
+    </p>
+  </header>
+
+  <div class="grid">
+    <!-- 左栏 -->
+    <div>
+      <h2>SELECTED WORK <span>05 PROJECTS / 10 PLATES</span></h2>
+
+      <div class="item">
+        <div class="row"><span class="t">韧筑 · 东祥 — 韧性社区微更新</span><span class="d">2026.06</span></div>
+        <div class="sub">毕业设计 · 主创设计 · 江苏宿迁泗阳</div>
+        <p class="desc">以气候、人群、流线三层数据诊断存量社区，用「平急两用」装配模块落位，
+          干法节点与材料碳对比收口。产出前期诊断与方案综合两张图版。</p>
+        <span class="tag">场地诊断</span><span class="tag">装配节点</span><span class="tag">碳排对比</span>
+      </div>
+
+      <div class="item">
+        <div class="row"><span class="t">银龄栖居 · 时光港湾 — 关中乡村适老化</span><span class="d">2025.12</span></div>
+        <div class="sub">课程设计 · 主创设计 · 陕西关中</div>
+        <p class="desc">从老人视力、膝腿、起夜距离倒推尺寸：日照三季校验、无障碍节点、
+          四层爆炸轴测与平面改造前后对照。</p>
+        <span class="tag">适老尺度</span><span class="tag">日照分析</span><span class="tag">爆炸轴测</span>
+      </div>
+
+      <div class="item">
+        <div class="row"><span class="t">枯水山亭 — 阳明心学坡地庭院</span><span class="d">2025.06</span></div>
+        <div class="sub">课程设计 · 主创设计 · 四川巴中</div>
+        <p class="desc">把「心」字草书笔势转成游线：起笔入口障景、行笔坡道、顿笔落成悬崖茶亭。
+          含总图、尺寸技术图、季相与植物三张图版。</p>
+        <span class="tag">形态转译</span><span class="tag">施工尺寸</span><span class="tag">植物配置</span>
+      </div>
+
+      <div class="item">
+        <div class="row"><span class="t">日蚀酒吧 — 夜间行为学室内设计</span><span class="d">2025.03</span></div>
+        <div class="sub">项目组长 / 主创设计 · 陕西汉中</div>
+        <p class="desc">先算酒水销售模式再反推流线；灯光按线性灯 / 射灯 / 区域灯分区，
+          平面生成四步与爆炸轴测成套交付。</p>
+        <span class="tag">业态流线</span><span class="tag">照度分区</span><span class="tag">爆炸轴测</span>
+      </div>
+
+      <div class="item">
+        <div class="row"><span class="t">「海绵城市」汉中自然生态艺术公园</span><span class="d">2024.11</span></div>
+        <div class="sub">小组作业 · 图版排版与效果图</div>
+        <p class="desc">非遗展示与湿地生态叠合，源头减排做骨架，钢结构空中栈道串联节点。</p>
+        <span class="tag">场地分析</span><span class="tag">功能分区</span><span class="tag">图版整合</span>
+      </div>
+
+      <h2 style="margin-top:12px">CG / BLENDER <span>10 SHOTS</span></h2>
+      <div class="item">
+        <p class="desc"><b>球形空间站</b>（硬表面科幻场景，球壳内壁模块化舱体 + 半透明中央圆筒）。<br />
+          场景：圣巢（Hollow Knight 同人）、大黄蜂、海洋风暴·灯塔、梦核走廊、
+          风格化丛林、花海地铁。<br />
+          特效：黑洞·引力透镜研究。产品：数字生命卡结构演绎、三渲二可乐杯。<br />
+          全流程：建模 · 材质 · 灯光 · 渲染；部分动态镜头用 AI 补间，已在站内标注。</p>
+        <span class="tag">硬表面</span><span class="tag">三渲二 Toon</span><span class="tag">体积雾</span><span class="tag">产品动画</span><span class="tag">描边 / 几何节点</span>
+      </div>
+    </div>
+
+    <!-- 右栏 -->
+    <div class="side">
+      <h2>CAPABILITY <span>04</span></h2>
+      <div class="kv"><i>空间</i><div>AutoCAD · SketchUp · Rhino / Grasshopper · D5 Render · Enscape · QGIS</div></div>
+      <div class="kv"><i>影像</i><div>Blender · 三渲二 Toon Shading · 描边 / 几何节点 · 绑定 Rigging · 产品动画</div></div>
+      <div class="kv"><i>角色</i><div>VRoid · VRM / VTubeStudio · 模型修复 · 拓扑清理</div></div>
+      <div class="kv"><i>表达</i><div>Photoshop · Illustrator · InDesign · After Effects</div></div>
+
+      <h2 style="margin-top:12px">EXPERIENCE <span>交付</span></h2>
+      <div class="item">
+        <div class="t">AI 生成角色模型 · 人工修复</div>
+        <div class="sub">2026.11 · 商业委托</div>
+        <p class="desc">清理网格、修正比例与形体穿插，重做骨骼与蒙皮，交付可直接动画的 .blend 终版。</p>
+      </div>
+      <div class="item">
+        <div class="t">ArtNh · 个人 IP 形象</div>
+        <div class="sub">2026.09 · 虚拟形象 / 品牌视觉</div>
+        <p class="desc">VRoid 建模 → VRM 导出，可驱动于 VTubeStudio，配套签名动画。</p>
+      </div>
+      <div class="item">
+        <div class="t">「日蚀酒吧」室内设计</div>
+        <div class="sub">2025.03 · 项目组长 / 主创</div>
+        <p class="desc">GIS 行为学模拟 + 照度计算，全套 CAD 施工图与 D5 / Enscape 双渲染。</p>
+      </div>
+
+      <h2 style="margin-top:12px">HONORS <span>04</span></h2>
+      <div class="item">
+        <div class="t">米兰设计周高校作品展 · 陕西省三等奖</div>
+        <div class="sub">2025.05 · 省级</div>
+      </div>
+      <div class="item">
+        <div class="t">「国青杯」全国高校艺术设计大赛 · 三等奖</div>
+        <div class="sub">2024.09 · 国家级</div>
+      </div>
+      <div class="item">
+        <div class="t">国家励志奖学金 / 院级三好学生</div>
+        <div class="sub">2024.12</div>
+      </div>
+
+      <h2 style="margin-top:12px">EDUCATION</h2>
+      <div class="item">
+        <div class="t">陕西理工大学 · 艺术学院</div>
+        <div class="sub">环境设计（环设 2201）· 2022.09—2026.06</div>
+        <p class="desc">环艺表现技法 / 人机工程学 / 照明设计 / 室内设计原理 / 版式设计</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span>PORTFOLIO · 150.158.157.61</span>
+    <span>SHEET AR-00 · UPDATED 2026.12</span>
+  </footer>
+</div>
+
+</body>
+</html>

@@ -31,6 +31,11 @@ export default function AvatarSection() {
   useEffect(() => {
     const el = frameRef.current;
     if (!el || inView) return;
+
+    // 双保险：滚到附近就挂载；没滚到也最多等 2.5 秒就挂载，
+    // 避免 IntersectionObserver 不触发时整块 3D 永远显示占位图。
+    const timer = setTimeout(() => setInView(true), 2500);
+
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -38,10 +43,13 @@ export default function AvatarSection() {
           io.disconnect();
         }
       },
-      { rootMargin: '400px 0px' }
+      { rootMargin: '600px 0px' }
     );
     io.observe(el);
-    return () => io.disconnect();
+    return () => {
+      clearTimeout(timer);
+      io.disconnect();
+    };
   }, [inView]);
 
   return (
@@ -63,16 +71,16 @@ export default function AvatarSection() {
           <div>
             <div className="flex items-center gap-2 mb-4">
               <span className="w-1.5 h-1.5 bg-[#c8102e] animate-pulse" />
-              <span className="font-mono text-[9px] tracking-[0.25em] text-white/35 uppercase">
+              <span className="font-mono text-[12px] tracking-[0.25em] text-white/35 uppercase">
                 PERSONA // SELF-BUILT CHARACTER
               </span>
             </div>
             <h2 className="font-sans font-black text-3xl sm:text-4xl tracking-tight uppercase text-white leading-none">
-              03 AVATAR /{' '}
+              04 AVATAR /{' '}
               <span className="font-serif italic font-light lowercase text-[#c8102e]">虚拟形象</span>
             </h2>
             <div className="w-16 h-[1px] bg-[#c8102e] mt-5" />
-            <p className="mt-4 max-w-xl font-mono text-[9px] tracking-[0.18em] uppercase text-white/30">
+            <p className="mt-4 max-w-xl font-mono text-[12px] tracking-[0.18em] uppercase text-white/30">
               ARTNH / 用 Blender 做出来、在浏览器里活着的那一个我
             </p>
           </div>
@@ -98,7 +106,7 @@ export default function AvatarSection() {
                 <Suspense
                   fallback={
                     <div className="absolute inset-0 flex items-center justify-center">
-                      <p className="font-mono text-[8px] tracking-[0.25em] text-white/30 uppercase">
+                      <p className="font-mono text-[11.5px] tracking-[0.25em] text-white/30 uppercase">
                         INITIALIZING 3D…
                       </p>
                     </div>
@@ -108,22 +116,22 @@ export default function AvatarSection() {
                 </Suspense>
               ) : (
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <img src="/avatar/portrait3d.png" alt="ArtNh" className="h-full w-auto object-contain opacity-60" />
+                  <img src="/avatar/portrait3d.png" alt="ArtNh" className="w-full h-full object-contain opacity-60" />
                 </div>
               )}
 
               {/* 视口角标文字 */}
               <div data-avatar-ui className="absolute top-4 left-4 z-20 pointer-events-none flex items-center gap-1.5">
                 <span className="w-1 h-1 bg-[#c8102e]" />
-                <span className="font-mono text-[8px] tracking-[0.18em] text-white/45 uppercase">
+                <span className="font-mono text-[11.5px] tracking-[0.18em] text-white/45 uppercase">
                   LIVE / REAL-TIME
                 </span>
               </div>
-              <span data-avatar-ui className="absolute top-4 right-4 z-20 font-mono text-[8px] tracking-[0.18em] text-white/30 uppercase pointer-events-none">
+              <span data-avatar-ui className="absolute top-4 right-4 z-20 font-mono text-[11.5px] tracking-[0.18em] text-white/30 uppercase pointer-events-none">
                 VRM 1.0
               </span>
-              <span data-avatar-ui className="absolute bottom-4 left-4 z-20 font-mono text-[8px] tracking-[0.18em] text-white/25 uppercase pointer-events-none">
-                ARTNH_YOUTH.vrm
+              <span data-avatar-ui className="absolute bottom-4 left-4 z-20 font-mono text-[11.5px] tracking-[0.18em] text-white/25 uppercase pointer-events-none">
+                ARTNH.vrm · VRM 1.0
               </span>
 
               {/* 签名动画覆盖层 */}
@@ -138,7 +146,7 @@ export default function AvatarSection() {
                   />
                   <button
                     onClick={() => setShowSign(false)}
-                    className="absolute top-3 right-3 px-3 py-1.5 border border-white/20 bg-black/60 font-mono text-[8px] tracking-[0.18em] text-white/60 hover:text-white hover:border-[#c8102e] transition-colors cursor-pointer"
+                    className="absolute top-3 right-3 px-3 py-1.5 border border-white/20 bg-black/60 font-mono text-[11.5px] tracking-[0.18em] text-white/60 hover:text-white hover:border-[#c8102e] transition-colors cursor-pointer"
                   >
                     CLOSE / 关闭
                   </button>
@@ -149,7 +157,7 @@ export default function AvatarSection() {
 
           {/* 说明 */}
           <div className="lg:col-span-5 flex flex-col justify-center">
-            <p className="font-mono text-[8px] tracking-[0.2em] text-white/30 uppercase mb-3">
+            <p className="font-mono text-[11.5px] tracking-[0.2em] text-white/30 uppercase mb-3">
               SELF PORTRAIT / 自画像
             </p>
             <h3 className="font-sans font-black text-4xl sm:text-5xl tracking-tighter text-white leading-none mb-5">
@@ -169,17 +177,17 @@ export default function AvatarSection() {
             <div className="space-y-3 mb-8">
               {hints.map((h, i) => (
                 <div key={h.k} className="flex items-start gap-3 group">
-                  <span className="font-mono text-[8px] tracking-[0.15em] text-[#c8102e] pt-[3px] w-4 shrink-0">
+                  <span className="font-mono text-[11.5px] tracking-[0.15em] text-[#c8102e] pt-[3px] w-4 shrink-0">
                     {String(i + 1).padStart(2, '0')}
                   </span>
                   <div>
                     <p className="text-[11.5px] font-bold text-white/85">
                       {h.cn}
-                      <span className="ml-2 font-mono text-[8px] tracking-[0.15em] text-white/25">
+                      <span className="ml-2 font-mono text-[11.5px] tracking-[0.15em] text-white/25">
                         {h.k}
                       </span>
                     </p>
-                    <p className="text-[10.5px] font-light text-white/35 mt-0.5">{h.desc}</p>
+                    <p className="text-[13px] font-light text-white/35 mt-0.5">{h.desc}</p>
                   </div>
                 </div>
               ))}
@@ -189,15 +197,15 @@ export default function AvatarSection() {
             <div className="grid grid-cols-2 gap-x-6 gap-y-3 pt-6 border-t border-white/10">
               {specs.map(([k, v]) => (
                 <div key={k}>
-                  <p className="font-mono text-[7px] tracking-[0.18em] text-white/25 uppercase mb-1">{k}</p>
-                  <p className="font-mono text-[10px] text-white/70 tracking-wide">{v}</p>
+                  <p className="font-mono text-[11px] tracking-[0.18em] text-white/25 uppercase mb-1">{k}</p>
+                  <p className="font-mono text-[12.5px] text-white/70 tracking-wide">{v}</p>
                 </div>
               ))}
             </div>
 
             <button
               onClick={openSign}
-              className="mt-8 self-start px-5 py-2.5 bg-[#c8102e] hover:bg-[#a50d26] text-white font-mono text-[9px] font-bold tracking-[0.2em] uppercase transition-colors cursor-pointer"
+              className="mt-8 self-start px-5 py-2.5 bg-[#c8102e] hover:bg-[#a50d26] text-white font-mono text-[12px] font-bold tracking-[0.2em] uppercase transition-colors cursor-pointer"
             >
               PLAY SIGNATURE / 播放签名
             </button>

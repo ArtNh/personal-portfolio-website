@@ -15,10 +15,11 @@ export const profile = {
 };
 
 // 顶部计量：数字全部可由站内内容核对
+// 2026-12 校准：空间项目 5 个 / 图版 10 张 / 影像 9 件（原写 13 件作品、4 个方案，与页面实际不符）
 export const stats = [
-  { value: '13', unit: 'WORKS', label: '作品总数', desc: '空间方案 + CG 影像' },
-  { value: '04', unit: 'SCHEMES', label: '空间设计', desc: '场地诊断到装配大样' },
-  { value: '09', unit: 'CG', label: '三维影像', desc: '场景 / 特效 / 产品' },
+  { value: '15', unit: 'WORKS', label: '作品总数', desc: '5 空间项目 + 10 影像' },
+  { value: '05', unit: 'SCHEMES', label: '空间设计', desc: '场地诊断到施工节点' },
+  { value: '10', unit: 'PLATES', label: '交付图版', desc: '每张图都能点开看' },
   { value: '01', unit: 'CLIENT', label: '商业交付', desc: 'AI 模型人工修复' },
   { value: '04', unit: 'AWARDS', label: '竞赛与荣誉', desc: '省级 1 · 国家级 2 · 院级 1' },
 ];
@@ -107,6 +108,18 @@ export const register = [
       '全套 CAD 施工图深化与 SU 三维建模',
       'ENS + D5 双渲染工作流，输出照片级效果图与漫游视频',
     ],
+  },
+  {
+    date: '2024.11',
+    type: 'PRACTICE',
+    title: '「海绵城市」汉中自然生态艺术公园',
+    org: '小组作业 · 图版排版与效果图',
+    points: [
+      '非遗展示与湿地生态叠合，用源头减排机制做骨架',
+      '钢结构空中栈道串联散落节点，负责图版整合与效果图',
+    ],
+    href: '#projects',
+    linkText: '查看图版',
   },
   {
     date: '2024.12',

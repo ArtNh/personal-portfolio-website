@@ -37,18 +37,18 @@ export default function CgShowcase() {
           <div>
             <div className="flex items-center gap-2 mb-4">
               <span className="w-1.5 h-1.5 bg-[#c8102e] animate-pulse" />
-              <span className="font-mono text-[9px] tracking-[0.25em] text-white/35 uppercase">
+              <span className="font-mono text-[12px] tracking-[0.25em] text-white/35 uppercase">
                 RENDER LOG // BLENDER / NPR / CG
               </span>
             </div>
             <h2 className="font-sans font-black text-3xl sm:text-4xl tracking-tight uppercase text-white leading-none">
-              02 MOTION /{' '}
+              01 MOTION /{' '}
               <span className="font-serif italic font-light lowercase text-[#c8102e]">
                 影像实验室
               </span>
             </h2>
             <div className="w-16 h-[1px] bg-[#c8102e] mt-5" />
-            <p className="mt-4 max-w-xl font-mono text-[9px] tracking-[0.18em] uppercase text-white/30">
+            <p className="mt-4 max-w-xl font-mono text-[12px] tracking-[0.18em] uppercase text-white/30">
               MOTION &amp; STILLS / 从空间到影像：建模 · 材质 · 灯光 · 渲染
             </p>
           </div>
@@ -59,7 +59,7 @@ export default function CgShowcase() {
               <p className="font-sans font-black text-2xl text-white leading-none">
                 {String(cgProjects.length).padStart(2, '0')}
               </p>
-              <p className="font-mono text-[7px] tracking-[0.2em] text-white/30 mt-1.5 uppercase">
+              <p className="font-mono text-[11px] tracking-[0.2em] text-white/30 mt-1.5 uppercase">
                 WORKS / 影像
               </p>
             </div>
@@ -68,7 +68,7 @@ export default function CgShowcase() {
               <p className="font-sans font-black text-2xl text-white leading-none">
                 {String(motionCount).padStart(2, '0')}
               </p>
-              <p className="font-mono text-[7px] tracking-[0.2em] text-white/30 mt-1.5 uppercase">
+              <p className="font-mono text-[11px] tracking-[0.2em] text-white/30 mt-1.5 uppercase">
                 MOTION / 动态
               </p>
             </div>
@@ -76,7 +76,7 @@ export default function CgShowcase() {
         </div>
 
         {/* 筛选 */}
-        <div className="flex flex-wrap items-center gap-3 mb-10 font-mono text-[9px] tracking-[0.15em]">
+        <div className="flex flex-wrap items-center gap-3 mb-10 font-mono text-[12px] tracking-[0.15em]">
           {cgCategories.map((cat) => {
             const active = filter === cat.key;
             return (
@@ -125,7 +125,7 @@ export default function CgShowcase() {
               <span className="absolute top-3 left-3 w-2.5 h-2.5 border-t border-l border-white/15 group-hover:border-[#c8102e]/60 transition-colors" />
               <span className="absolute bottom-3 right-3 w-2.5 h-2.5 border-b border-r border-white/15 group-hover:border-[#c8102e]/60 transition-colors" />
 
-              <div className="relative flex items-center justify-between font-mono text-[8px] tracking-[0.2em] text-white/25 uppercase">
+              <div className="relative flex items-center justify-between font-mono text-[11.5px] tracking-[0.2em] text-white/25 uppercase">
                 <span>NO.{String(list.length + 1).padStart(3, '0')} / RESERVED</span>
                 <span>CASE FILE OPEN</span>
               </div>
@@ -134,12 +134,12 @@ export default function CgShowcase() {
                 <p className="font-serif italic font-light text-2xl text-white/30 group-hover:text-white/60 transition-colors duration-300">
                   Archive continues…
                 </p>
-                <p className="mt-3 font-mono text-[9px] tracking-[0.18em] text-white/25 uppercase leading-relaxed">
+                <p className="mt-3 font-mono text-[12px] tracking-[0.18em] text-white/25 uppercase leading-relaxed">
                   更多实验持续归档 / 场景 · 角色 · 产品 · 特效
                 </p>
               </div>
 
-              <div className="relative flex items-center gap-2 font-mono text-[8px] tracking-[0.2em] uppercase text-white/25 group-hover:text-[#c8102e] transition-colors duration-300">
+              <div className="relative flex items-center gap-2 font-mono text-[11.5px] tracking-[0.2em] uppercase text-white/25 group-hover:text-[#c8102e] transition-colors duration-300">
                 <span>CONTACT / 有想法直接聊</span>
                 <svg className="w-3 h-3 group-hover:translate-x-1 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
                   <path d="M5 12h14M12 5l7 7-7 7" />
@@ -151,10 +151,10 @@ export default function CgShowcase() {
 
         {/* 底部注释 */}
         <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-          <p className="font-mono text-[8px] tracking-[0.18em] text-white/25 uppercase">
+          <p className="font-mono text-[11.5px] tracking-[0.18em] text-white/25 uppercase">
             * 画面主体由 Blender 制作 · 部分动态镜头经 AI 补间生成 · 悬停即播 720p 无声循环
           </p>
-          <p className="font-mono text-[8px] tracking-[0.18em] text-white/25 uppercase">
+          <p className="font-mono text-[11.5px] tracking-[0.18em] text-white/25 uppercase">
             SOURCE: /public/cg
           </p>
         </div>

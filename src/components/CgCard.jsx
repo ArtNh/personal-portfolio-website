@@ -68,18 +68,18 @@ export default function CgCard({ project, onClick }) {
         {/* 左上：分类 */}
         <div className="absolute top-3 left-3 z-10 flex items-center gap-1.5 px-2 py-1 border border-white/20 bg-black/45 backdrop-blur-sm">
           <span className="w-1 h-1 bg-[#c8102e]" />
-          <span className="font-mono text-[8px] tracking-[0.15em] text-white/80 uppercase">
+          <span className="font-mono text-[11.5px] tracking-[0.15em] text-white/80 uppercase">
             {project.kind} / {project.kindCn}
           </span>
         </div>
 
         {/* 右上：编号 */}
-        <span className="absolute top-3 right-3 z-10 font-mono text-[9px] tracking-[0.2em] text-white/45 group-hover:text-[#c8102e] transition-colors duration-300">
+        <span className="absolute top-3 right-3 z-10 font-mono text-[12px] tracking-[0.2em] text-white/45 group-hover:text-[#c8102e] transition-colors duration-300">
           {project.code}
         </span>
 
         {/* 右下：时长 / 静帧 */}
-        <div className="absolute bottom-3 right-3 z-10 flex items-center gap-1.5 font-mono text-[8px] tracking-[0.15em] text-white/55">
+        <div className="absolute bottom-3 right-3 z-10 flex items-center gap-1.5 font-mono text-[11.5px] tracking-[0.15em] text-white/55">
           {hasVideo ? (
             <>
               <PlayIcon />
@@ -101,18 +101,18 @@ export default function CgCard({ project, onClick }) {
             <h3 className="font-sans font-black text-lg text-white tracking-tight leading-none mb-2">
               {project.title}
             </h3>
-            <p className="font-mono text-[8px] tracking-[0.18em] text-white/35 uppercase truncate">
+            <p className="font-mono text-[11.5px] tracking-[0.18em] text-white/35 uppercase truncate">
               {project.subtitle}
             </p>
           </div>
-          <span className="font-mono text-[9px] text-white/25 shrink-0 pt-1">{project.year}</span>
+          <span className="font-mono text-[12px] text-white/25 shrink-0 pt-1">{project.year}</span>
         </div>
 
-        <p className="mt-3 text-[11px] leading-relaxed font-light text-white/45 line-clamp-2">
+        <p className="mt-3 text-[13px] leading-relaxed font-light text-white/45 line-clamp-2">
           {project.tagline}
         </p>
 
-        <div className="mt-4 flex items-center gap-1.5 font-mono text-[8px] tracking-[0.18em] uppercase text-white/30 group-hover:text-[#c8102e] transition-colors duration-300">
+        <div className="mt-4 flex items-center gap-1.5 font-mono text-[11.5px] tracking-[0.18em] uppercase text-white/30 group-hover:text-[#c8102e] transition-colors duration-300">
           <span>OPEN_CASE / 查看解析</span>
           <svg className="w-3 h-3 group-hover:translate-x-1 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
             <path d="M5 12h14M12 5l7 7-7 7" />

@@ -33,6 +33,8 @@ export default function AvatarViewer({ onSignature }) {
   useEffect(() => {
     const mount = mountRef.current;
     if (!mount || isMobile || !webglOk) return;
+    const DBG = window.location.search.includes('debug');
+    if (DBG) document.title = 'DBG effect-start';
 
     const width = mount.clientWidth;
     const height = mount.clientHeight;
@@ -128,11 +130,14 @@ export default function AvatarViewer({ onSignature }) {
     const clock = new THREE.Clock();
     let blinkTimer = 1.5;
     let blinkPhase = 0;
+    // 注视点高度随模型真实尺寸走，换模型不用手调
+    const view = { headY: 1.35 };
 
     loader.load(
-      '/avatar/artnh.vrm',
+      '/avatar/artnh-new.vrm',
       (gltf) => {
         if (disposed) return;
+        if (window.location.search.includes('debug')) document.title = 'DBG loaded-model';
         vrm = gltf.userData.vrm;
 
         try {
@@ -146,7 +151,12 @@ export default function AvatarViewer({ onSignature }) {
           obj.frustumCulled = false;
         });
 
-        // VRM 1.0 默认面向 +Z，与相机同侧，无需翻转
+        // VRM 1.0 规范里模型面朝 +Z（背对相机），这里转到面向观众；
+        // VRM 0.x 由 three-vrm 内部处理，不再翻转。
+        if (vrm.meta?.metaVersion === '1' || vrm.meta?.metaVersion === 1) {
+          vrm.scene.rotation.y = Math.PI;
+        }
+
         root.add(vrm.scene);
 
         // 由 T-pose 摆成自然站姿：手臂下垂、手肘微屈
@@ -162,15 +172,68 @@ export default function AvatarViewer({ onSignature }) {
         pose('leftLowerArm', 0, 0, -0.16);
         pose('rightLowerArm', 0, 0, 0.16);
 
+        // 取景：优先用骨骼世界坐标定身高（蒙皮网格的包围盒不可信），
+        // 缩放到 1.7 米站高后落到地面，相机用固定机位 —— 换模型也不会切头。
+        try {
+          vrm.scene.updateMatrixWorld(true);
+
+          let headN = null;
+          let footN = null;
+          vrm.scene.traverse((o) => {
+            if (!o.isBone) return;
+            if (!headN && /head/i.test(o.name) && !/eyebrow|facee/i.test(o.name)) headN = o;
+            if (!footN && /foot|toebase/i.test(o.name)) footN = o;
+          });
+
+          let h = 0;
+          let groundY = 0;
+          if (headN && footN) {
+            const hy = headN.getWorldPosition(new THREE.Vector3()).y;
+            const fy = footN.getWorldPosition(new THREE.Vector3()).y;
+            h = Math.abs(hy - fy) / 0.86; // 头骨到脚踝约占身高的 86%
+            groundY = fy;
+          }
+
+          // 骨骼找不到才退回包围盒（会略不准，但不会崩）
+          if (!(h > 0.05)) {
+            const box = new THREE.Box3().setFromObject(vrm.scene);
+            h = box.getSize(new THREE.Vector3()).y;
+            groundY = box.min.y;
+          }
+
+          let s = h > 0.05 ? 1.7 / h : 1;
+          if (!isFinite(s) || s <= 0) s = 1;
+          vrm.scene.scale.multiplyScalar(s);
+          vrm.scene.position.y -= groundY * s;
+
+          const vFov = (camera.fov * Math.PI) / 180;
+          const dist = (1.7 / (2 * Math.tan(vFov / 2))) * 1.35;
+          camera.position.set(0, 0.95, dist);
+          camera.lookAt(0, 0.85, 0);
+          view.headY = 1.52;
+          lookTarget.position.set(0, 1.52, dist * 0.9);
+
+          if (typeof window !== 'undefined' && window.location.search.includes('debug')) {
+            document.title = `DBG h=${h.toFixed(3)} s=${s.toFixed(3)} head=${!!headN} foot=${!!footN} camZ=${dist.toFixed(2)}`;
+          }
+        } catch (e) {
+          console.error('[avatar] fit failed', e);
+        }
+
         if (vrm.lookAt) vrm.lookAt.target = lookTarget;
 
+        if (window.location.search.includes('debug')) document.title = 'DBG ready';
         setReady(true);
         setProgress(1);
       },
       (evt) => {
         if (evt.total) setProgress(evt.loaded / evt.total);
       },
-      () => setFailed(true)
+      (err) => {
+        if (window.location.search.includes('debug'))
+          document.title = 'DBG load-error ' + (err && err.message ? err.message.slice(0, 40) : '');
+        setFailed(true);
+      }
     );
 
     const animate = () => {
@@ -181,7 +244,7 @@ export default function AvatarViewer({ onSignature }) {
       if (vrm) {
         // 注视目标跟随指针
         lookTarget.position.x += (pointer.x * 0.9 - lookTarget.position.x) * 0.08;
-        lookTarget.position.y += (1.35 - pointer.y * 0.55 - lookTarget.position.y) * 0.08;
+        lookTarget.position.y += (view.headY - pointer.y * 0.55 - lookTarget.position.y) * 0.08;
 
         // 呼吸：轻微起伏 + 肩线摆动
         const breath = Math.sin(t * 1.25) * 0.012;
@@ -249,7 +312,7 @@ export default function AvatarViewer({ onSignature }) {
       {/* 加载进度 */}
       {!ready && !failed && !isMobile && webglOk && (
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 pointer-events-none">
-          <p className="font-mono text-[8px] tracking-[0.25em] text-white/40 uppercase">
+          <p className="font-mono text-[11.5px] tracking-[0.25em] text-white/40 uppercase">
             LOADING VRM {Math.round(progress * 100)}%
           </p>
           <div className="w-32 h-[1px] bg-white/15 overflow-hidden">

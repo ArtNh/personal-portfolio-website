@@ -84,7 +84,7 @@ export default function CgModal({ project, onClose, onPrev, onNext, hasPrev, has
           )}
 
           {/* 媒体编号 */}
-          <div className="absolute top-4 left-4 z-20 font-mono text-[8px] tracking-[0.2em] text-white/40 uppercase pointer-events-none">
+          <div className="absolute top-4 left-4 z-20 font-mono text-[11.5px] tracking-[0.2em] text-white/40 uppercase pointer-events-none">
             {project.code} / {activeStill ? 'STILL_VIEW' : project.video ? 'MOTION_VIEW' : 'STILL_VIEW'}
           </div>
         </div>
@@ -95,11 +95,11 @@ export default function CgModal({ project, onClose, onPrev, onNext, hasPrev, has
             <div className="flex items-center gap-2 mb-4">
               <span className="flex items-center gap-1.5 border border-[#c8102e]/40 px-2 py-0.5">
                 <span className="w-1 h-1 bg-[#c8102e]" />
-                <span className="font-mono text-[8px] tracking-[0.15em] text-[#c8102e] uppercase">
+                <span className="font-mono text-[11.5px] tracking-[0.15em] text-[#c8102e] uppercase">
                   {project.kindCn}
                 </span>
               </span>
-              <span className="font-mono text-[8px] tracking-[0.15em] text-white/30">
+              <span className="font-mono text-[11.5px] tracking-[0.15em] text-white/30">
                 {project.year} / {project.runtime}
               </span>
             </div>
@@ -107,11 +107,11 @@ export default function CgModal({ project, onClose, onPrev, onNext, hasPrev, has
             <h3 className="font-sans font-black text-2xl text-white tracking-tight leading-tight mb-1.5">
               {project.title}
             </h3>
-            <p className="font-mono text-[8px] tracking-[0.2em] text-white/35 uppercase pb-5 border-b border-white/10 mb-5">
+            <p className="font-mono text-[11.5px] tracking-[0.2em] text-white/35 uppercase pb-5 border-b border-white/10 mb-5">
               {project.subtitle}
             </p>
 
-            <div className="space-y-3.5 text-[12px] leading-relaxed font-light text-white/60">
+            <div className="space-y-3.5 text-[13.5px] leading-relaxed font-light text-white/60">
               {project.description.split('\n\n').map((para, i) => (
                 <p key={i}>{para}</p>
               ))}
@@ -119,13 +119,13 @@ export default function CgModal({ project, onClose, onPrev, onNext, hasPrev, has
 
             {project.highlights?.length > 0 && (
               <div className="mt-6 pt-5 border-t border-white/10">
-                <p className="font-mono text-[8px] tracking-[0.18em] text-[#c8102e] uppercase mb-3">
+                <p className="font-mono text-[11.5px] tracking-[0.18em] text-[#c8102e] uppercase mb-3">
                   KEY_FRAMES / 画面要点
                 </p>
                 <ul className="space-y-2">
                   {project.highlights.map((h, i) => (
-                    <li key={i} className="flex items-start gap-2 text-[11px] leading-relaxed text-white/50 font-light">
-                      <span className="font-mono text-[9px] text-white/25 pt-px shrink-0">
+                    <li key={i} className="flex items-start gap-2 text-[13px] leading-relaxed text-white/50 font-light">
+                      <span className="font-mono text-[12px] text-white/25 pt-px shrink-0">
                         {String(i + 1).padStart(2, '0')}
                       </span>
                       <span>{h}</span>
@@ -138,7 +138,7 @@ export default function CgModal({ project, onClose, onPrev, onNext, hasPrev, has
             {/* 静帧切换 */}
             {project.gallery?.length > 0 && (
               <div className="mt-6 pt-5 border-t border-white/10">
-                <p className="font-mono text-[8px] tracking-[0.18em] text-white/35 uppercase mb-3">
+                <p className="font-mono text-[11.5px] tracking-[0.18em] text-white/35 uppercase mb-3">
                   STILLS / 其他帧
                 </p>
                 <div className="grid grid-cols-3 gap-2">
@@ -149,7 +149,7 @@ export default function CgModal({ project, onClose, onPrev, onNext, hasPrev, has
                     }`}
                   >
                     <img src={project.cover} alt="cover" className="w-full h-full object-cover" />
-                    <span className="absolute bottom-1 left-1 font-mono text-[7px] text-white/70 bg-black/50 px-1">
+                    <span className="absolute bottom-1 left-1 font-mono text-[11px] text-white/70 bg-black/50 px-1">
                       MAIN
                     </span>
                   </button>
@@ -180,7 +180,7 @@ export default function CgModal({ project, onClose, onPrev, onNext, hasPrev, has
               <ArrowLeft />
             </button>
 
-            <span className="font-mono text-[9px] tracking-[0.2em] text-white/30">
+            <span className="font-mono text-[12px] tracking-[0.2em] text-white/30">
               {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
             </span>
 

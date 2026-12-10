@@ -1,287 +1,221 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 
-// 极简手写关闭按钮
 const CloseIcon = () => (
   <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2">
     <path d="M18 6L6 18M6 6l12 12" />
   </svg>
 );
-
-// 极简手写制图分页按钮 (上一页)
 const PrevIcon = () => (
-  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2">
+  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4">
     <path d="M15 19l-7-7 7-7" />
   </svg>
 );
-
-// 极简手写制图分页按钮 (下一页)
 const NextIcon = () => (
-  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2">
+  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4">
     <path d="M9 5l7 7-7 7" />
   </svg>
 );
-
-// 放大图纸线框
 const MaximizeIcon = () => (
-  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2">
+  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4">
     <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
   </svg>
 );
-
 const MinimizeIcon = () => (
-  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2">
+  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4">
     <path d="M4 14h6v-6M20 10h-6v6M14 10l7-7M10 14l-7 7" />
   </svg>
 );
 
-// 图纸丢失占位符 (剖面斜线线框)
-const NoImageIcon = () => (
-  <svg className="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2">
-    <rect x="3" y="3" width="18" height="18" rx="0" strokeDasharray="2,2" />
-    <path d="M3 3l18 18M3 21L18 6" />
-  </svg>
-);
-
 export default function ProjectModal({ project, onClose }) {
-  const [currentPageIdx, setCurrentPageIdx] = useState(0);
-  const [imageError, setImageError] = useState(false);
-  const [isFullscreen, setIsFullscreen] = useState(false);
-  const modalRef = useRef(null);
+  const [idx, setIdx] = useState(0);
+  const [full, setFull] = useState(false);
+  const plates = project.plates || [];
+  const plate = plates[idx] || {};
 
-  const pages = project.pages || [];
-  const currentPage = pages[currentPageIdx] || {};
+  const prev = useCallback(() => setIdx((i) => Math.max(0, i - 1)), []);
+  const next = useCallback(
+    () => setIdx((i) => Math.min(plates.length - 1, i + 1)),
+    [plates.length]
+  );
 
-  // 重置图片错误状态，当切换 Page 时
   useEffect(() => {
-    setImageError(false);
-  }, [currentPageIdx]);
-
-  // 监听键盘事件进行分页或关闭
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === 'ArrowRight') {
-        handleNext();
-      } else if (e.key === 'ArrowLeft') {
-        handlePrev();
-      } else if (e.key === 'Escape') {
-        if (isFullscreen) {
-          setIsFullscreen(false);
-        } else {
-          onClose();
-        }
+    const onKey = (e) => {
+      if (e.key === 'ArrowRight') next();
+      else if (e.key === 'ArrowLeft') prev();
+      else if (e.key === 'Escape') {
+        if (full) setFull(false);
+        else onClose();
       }
     };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [currentPageIdx, isFullscreen]);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [next, prev, full, onClose]);
 
-  const handlePrev = () => {
-    if (currentPageIdx > 0) {
-      setCurrentPageIdx(currentPageIdx - 1);
-    }
-  };
-
-  const handleNext = () => {
-    if (currentPageIdx < pages.length - 1) {
-      setCurrentPageIdx(currentPageIdx + 1);
-    }
-  };
-
-  // 生成纸张感占位背景
-  const getGradientClass = (projectId) => {
-    const gradients = {
-      '01': 'from-[#0b0c0f] via-[#12141a] to-[#090a0c]',
-      '02': 'from-[#0d0a08] via-[#171310] to-[#090a0c]',
-      '03': 'from-[#080d0d] via-[#101718] to-[#090a0c]',
-      '04': 'from-[#090a0c] via-[#111317] to-[#090a0c]',
+  // 弹窗打开时锁住背景滚动
+  useEffect(() => {
+    const old = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = old;
     };
-    return gradients[projectId] || 'from-[#121316] to-[#090a0c]';
-  };
+  }, []);
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-6 md:p-10 bg-white/90 backdrop-blur-md animate-fade-in-up">
-      {/* 弹窗框：改用直角边框，瑞士极简风 */}
+    <div
+      className="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-6 bg-slate-900/55 backdrop-blur-sm animate-fade-in-up"
+      onClick={(e) => e.target === e.currentTarget && onClose()}
+    >
       <div
-        ref={modalRef}
-        className="relative w-full max-w-6xl h-[85vh] flex flex-col md:flex-row rounded-none overflow-hidden shadow-2xl border transition-all duration-300 bg-white border-slate-300 text-slate-800"
+        className={`relative w-full bg-white border border-slate-300 overflow-hidden shadow-2xl flex flex-col ${
+          full ? 'max-w-none h-screen' : 'max-w-[1180px] h-[90vh]'
+        }`}
       >
-        {/* 裁切线装饰 */}
-        <div className="absolute top-2 left-2 w-2 h-2 border-t border-l border-slate-500/20"></div>
-        <div className="absolute top-2 right-2 w-2 h-2 border-t border-r border-slate-500/20"></div>
-        <div className="absolute bottom-2 left-2 w-2 h-2 border-b border-l border-slate-500/20"></div>
-        <div className="absolute bottom-2 right-2 w-2 h-2 border-b border-r border-slate-500/20"></div>
-
-        {/* 关闭按钮 */}
-        <button
-          onClick={onClose}
-          className="absolute top-4 right-4 z-50 p-2 rounded-none transition-all cursor-pointer bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-900 border border-slate-200"
-          title="CLOSE / 关闭 (Esc)"
-        >
-          <CloseIcon />
-        </button>
-
-        {/* 左半部分/上方：图片展示区 */}
-        <div className={`relative flex-1 bg-slate-950 flex items-center justify-center overflow-hidden border-b md:border-b-0 md:border-r border-border-light ${isFullscreen ? 'md:fixed md:inset-0 md:z-40 md:w-full md:h-full md:border-none' : ''}`}>
-          
-          {/* 全屏放大切换按钮 */}
-          <button
-            onClick={() => setIsFullscreen(!isFullscreen)}
-            className="absolute top-4 left-4 z-50 p-2 rounded-none transition-all bg-slate-900/60 hover:bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hidden md:block cursor-pointer"
-            title={isFullscreen ? 'EXIT FULLSCREEN / 退出' : 'FULLSCREEN / 全屏'}
-          >
-            {isFullscreen ? <MinimizeIcon /> : <MaximizeIcon />}
-          </button>
-
-          {/* 如果有图片且未出错，渲染图片 */}
-          {!imageError && currentPage.image ? (
-            <img
-              src={`/projects/${currentPage.image}`}
-              alt={currentPage.title}
-              onError={() => setImageError(true)}
-              className={`w-full h-full object-contain p-4 transition-transform duration-500 ${
-                isFullscreen ? 'scale-100' : 'hover:scale-101'
-              }`}
-            />
-          ) : (
-            /* 图片缺失时的制图占位 */
-            <div className={`w-full h-full p-8 flex flex-col items-center justify-center bg-gradient-to-br ${getGradientClass(project.id)} text-center relative`}>
-              <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.01)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.01)_1px,transparent_1px)] bg-[size:16px_16px] pointer-events-none"></div>
-              
-              <div className="w-14 h-14 border border-dashed border-slate-700/50 flex items-center justify-center text-primary mb-6 animate-float">
-                <NoImageIcon />
-              </div>
-              
-              <p className="mono-label text-[8px] text-primary/80 tracking-widest mb-2">
-                [ DRAWING PLATE_0{currentPageIdx + 1} / 虚拟图纸占位 ]
-              </p>
-              
-              <h4 className="font-display font-bold text-base text-white max-w-md">
-                {currentPage.title}
-              </h4>
-              
-              <div className="mt-6 p-5 max-w-md border border-slate-800/80 bg-slate-950/60 text-left rounded-none">
-                <p className="mono-label text-[8px] text-accent mb-2">
-                  SCHEMA_DETAILS / 本页设计要素：
-                </p>
-                <ul className="text-xs text-slate-400 space-y-1.5 list-none font-light">
-                  {currentPage.visualHighlights ? (
-                    currentPage.visualHighlights.map((hl, i) => (
-                      <li key={i} className="flex items-start gap-1.5">
-                        <span className="text-primary">•</span>
-                        <span>{hl}</span>
-                      </li>
-                    ))
-                  ) : (
-                    <li>项目总体设计渲染、区位及气候条件分析图表</li>
-                  )}
-                </ul>
-              </div>
-              
-              <p className="font-mono text-[9px] text-slate-600 mt-6 max-w-sm">
-                SRC: public/projects/{currentPage.image}
-              </p>
+        {/* 顶栏 */}
+        <div className="flex items-center justify-between gap-4 px-5 sm:px-6 py-3 border-b border-slate-200 shrink-0">
+          <div className="min-w-0">
+            <div className="flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] uppercase text-slate-400">
+              <span className="w-1.5 h-1.5 bg-[#c8102e]" />
+              DWG_{project.id} · {project.year} · {project.site}
             </div>
-          )}
+            <h3 className="font-sans font-black text-[17px] sm:text-[20px] tracking-tight text-slate-900 truncate mt-1">
+              {project.titleFull}
+            </h3>
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              onClick={() => setFull(!full)}
+              className="hidden md:flex p-2 border border-slate-200 bg-white hover:border-slate-400 text-slate-500 hover:text-slate-900 transition-colors cursor-pointer"
+              title={full ? 'EXIT / 退出全屏' : 'FULLSCREEN / 全屏'}
+            >
+              {full ? <MinimizeIcon /> : <MaximizeIcon />}
+            </button>
+            <button
+              onClick={onClose}
+              className="p-2 border border-slate-200 bg-white hover:bg-slate-100 text-slate-500 hover:text-slate-900 transition-colors cursor-pointer"
+              title="CLOSE / 关闭 (Esc)"
+            >
+              <CloseIcon />
+            </button>
+          </div>
+        </div>
 
-          {/* 全屏模式下的控制栏 */}
-          {isFullscreen && (
-            <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 z-50 flex items-center gap-4 bg-slate-950/90 border border-slate-800 px-6 py-2.5 rounded-none text-white font-mono text-[10px]">
+        {/* 主体 */}
+        <div className="flex-1 min-h-0 flex flex-col md:flex-row">
+          {/* 图纸区 */}
+          <div className="relative flex-1 min-h-[38vh] bg-[#f2f1ed] flex items-center justify-center overflow-hidden border-b md:border-b-0 md:border-r border-slate-200">
+            <img
+              key={plate.image}
+              src={`/projects/${plate.image}`}
+              alt={`${project.title} — ${plate.label}`}
+              className="max-h-full max-w-full h-full w-auto object-contain p-3"
+            />
+            {idx > 0 && (
               <button
-                onClick={handlePrev}
-                disabled={currentPageIdx === 0}
-                className="disabled:opacity-20 hover:text-primary transition-colors cursor-pointer"
+                onClick={prev}
+                className="absolute left-3 top-1/2 -translate-y-1/2 p-2.5 bg-white/90 border border-slate-300 hover:border-[#c8102e] text-slate-600 hover:text-[#c8102e] transition-colors cursor-pointer"
+                title="上一张 (←)"
               >
                 <PrevIcon />
               </button>
-              <span>
-                DWG_{project.id} | SHEET {currentPageIdx + 1} / {pages.length}
-              </span>
+            )}
+            {idx < plates.length - 1 && (
               <button
-                onClick={handleNext}
-                disabled={currentPageIdx === pages.length - 1}
-                className="disabled:opacity-20 hover:text-primary transition-colors cursor-pointer"
+                onClick={next}
+                className="absolute right-3 top-1/2 -translate-y-1/2 p-2.5 bg-white/90 border border-slate-300 hover:border-[#c8102e] text-slate-600 hover:text-[#c8102e] transition-colors cursor-pointer"
+                title="下一张 (→)"
               >
                 <NextIcon />
               </button>
-              <button
-                onClick={() => setIsFullscreen(false)}
-                className="ml-2 pl-3 border-l border-slate-800 hover:text-red-400 transition-colors cursor-pointer"
-              >
-                EXIT
-              </button>
-            </div>
-          )}
-        </div>
+            )}
+            <span className="absolute bottom-3 left-4 font-mono text-[11px] tracking-[0.14em] text-slate-500 bg-white/85 border border-slate-200 px-2 py-1">
+              {plate.code} · {idx + 1} / {plates.length}
+            </span>
+          </div>
 
-        {/* 右半部分/下方：内容描述区 - 瑞士学术年鉴版式 */}
-        <div className={`w-full md:w-[400px] flex flex-col justify-between p-6 md:p-8 bg-white ${isFullscreen ? 'md:hidden' : ''}`}>
-          
-          <div>
-            <div className="flex items-center gap-3 mb-4">
-              <span className="mono-label text-[7px] border border-primary/30 px-2 py-0.5 text-primary">
-                {project.category}
-              </span>
-              <span className="font-mono text-[9px] text-slate-500">
-                SHEET 0{currentPageIdx + 1} OF 0{pages.length}
-              </span>
-            </div>
+          {/* 说明区 */}
+          <div className={`w-full md:w-[392px] shrink-0 flex-col min-h-0 bg-white ${full ? 'hidden' : 'flex'}`}>
+            <div className="flex-1 overflow-y-auto px-5 sm:px-6 py-5">
+              <p className="font-mono text-[11px] tracking-[0.16em] uppercase text-[#c8102e]">
+                {plate.label}
+              </p>
+              <p className="mt-3 text-[13.5px] leading-[1.85] text-slate-600 font-light">
+                {plate.caption}
+              </p>
 
-            <h3 className="font-display font-extrabold text-lg leading-snug mb-1 text-slate-900">
-              {currentPage.title}
-            </h3>
-            
-            <p className="mono-label text-[8px] text-slate-500 border-b pb-4 mb-4">
-              {currentPage.subTitle || 'SITE GENERATION & DETAILS'}
-            </p>
-
-            {/* 描述内容 */}
-            <div className="overflow-y-auto max-h-[35vh] md:max-h-[45vh] pr-2 space-y-4 text-xs leading-relaxed font-light text-slate-600">
-              {currentPage.description ? (
-                currentPage.description.split('\n\n').map((para, i) => (
-                  <p key={i}>{para}</p>
-                ))
-              ) : (
-                <p>暂无本页设计细节说明。</p>
+              {plate.points && (
+                <>
+                  <h4 className="mt-6 mb-3 font-mono text-[11px] tracking-[0.14em] uppercase text-slate-400">
+                    这张图说了什么 / WHAT IT SHOWS
+                  </h4>
+                  <ul className="space-y-2.5">
+                    {plate.points.map((pt, i) => (
+                      <li
+                        key={i}
+                        className="flex gap-2.5 text-[13px] leading-[1.75] text-slate-700 font-light"
+                      >
+                        <span className="font-mono text-[11px] text-[#c8102e] pt-[2px] shrink-0">
+                          {String(i + 1).padStart(2, '0')}
+                        </span>
+                        <span>{pt}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </>
               )}
-            </div>
-          </div>
 
-          {/* 底部导航控制器 */}
-          <div className="pt-4 border-t mt-6 flex items-center justify-between border-slate-500/10">
-            <button
-              onClick={handlePrev}
-              disabled={currentPageIdx === 0}
-              className="p-2 rounded-none border transition-all flex items-center justify-center cursor-pointer border-slate-200 bg-slate-50 hover:border-slate-300 hover:text-primary disabled:opacity-20"
-              title="PREV / 上一页 (←)"
-            >
-              <PrevIcon />
-            </button>
-
-            {/* 刻度点指示器 */}
-            <div className="flex gap-2">
-              {pages.map((_, idx) => (
-                <button
-                  key={idx}
-                  onClick={() => setCurrentPageIdx(idx)}
-                  className={`w-1.5 h-1.5 rounded-none transition-all duration-300 ${
-                    idx === currentPageIdx
-                      ? 'bg-primary w-4'
-                      : 'text-slate-500'
-                  }`}
-                />
-              ))}
+              <h4 className="mt-7 mb-2 font-mono text-[11px] tracking-[0.14em] uppercase text-slate-400">
+                项目信息 / CREDITS
+              </h4>
+              <dl className="border-t border-slate-200">
+                {[
+                  ['角色', project.role],
+                  ['场地', project.site],
+                  ['时间', project.year],
+                  ['我的工作', project.scope.join(' · ')],
+                ].map(([k, v]) => (
+                  <div key={k} className="flex gap-3 py-2 border-b border-slate-100">
+                    <dt className="w-[68px] shrink-0 font-mono text-[11px] tracking-[0.1em] text-slate-400 pt-[2px]">
+                      {k}
+                    </dt>
+                    <dd className="text-[13px] leading-relaxed text-slate-700">{v}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
 
-            <button
-              onClick={handleNext}
-              disabled={currentPageIdx === pages.length - 1}
-              className="p-2 rounded-none border border-slate-200 bg-slate-50 hover:border-slate-300 hover:text-primary disabled:opacity-20"
-              title="NEXT / 下一页 (→)"
-            >
-              <NextIcon />
-            </button>
+            {/* 缩略图条 */}
+            <div className="shrink-0 px-5 sm:px-6 py-4 border-t border-slate-200 bg-slate-50">
+              <div className="flex items-center gap-2 overflow-x-auto">
+                {plates.map((p, i) => (
+                  <button
+                    key={p.image}
+                    onClick={() => setIdx(i)}
+                    className={`relative w-16 h-20 shrink-0 border overflow-hidden bg-white transition-all cursor-pointer ${
+                      i === idx
+                        ? 'border-[#c8102e] ring-1 ring-[#c8102e]/30'
+                        : 'border-slate-300 hover:border-slate-500 opacity-70 hover:opacity-100'
+                    }`}
+                    title={p.label}
+                  >
+                    <img
+                      src={`/projects/${p.image}`}
+                      alt={p.code}
+                      className="w-full h-full object-cover object-top"
+                    />
+                    <span className="absolute bottom-0 left-0 right-0 bg-white/85 font-mono text-[10px] text-center text-slate-500">
+                      {i + 1}
+                    </span>
+                  </button>
+                ))}
+                <div className="ml-auto pl-3 text-right shrink-0">
+                  <p className="font-mono text-[11px] tracking-[0.1em] text-slate-400 uppercase">
+                    点缩略图切换
+                  </p>
+                  <p className="font-mono text-[10px] text-slate-300 mt-1">← → 翻页 · Esc 关闭</p>
+                </div>
+              </div>
+            </div>
           </div>
-
         </div>
       </div>
     </div>
