@@ -31,8 +31,8 @@ export default function Footer() {
               Blender · Plasticity · NPR 三渲二。
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[11px] tracking-[0.08em]">
-              <a href="mailto:a_cuijinlin@163.com" className="text-slate-600 hover:text-[#c8102e] transition-colors">
-                a_cuijinlin@163.com
+              <a href="mailto:hi@artnh.cn" className="text-slate-600 hover:text-[#c8102e] transition-colors">
+                hi@artnh.cn
               </a>
             </div>
           </div>

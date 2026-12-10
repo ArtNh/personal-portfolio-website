@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { MailIcon, MapPinIcon } from './SvgIcons';
 
-const EMAIL = 'a_cuijinlin@163.com';
+const EMAIL = 'hi@artnh.cn';
 
 const SendIcon = () => (
   <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4">

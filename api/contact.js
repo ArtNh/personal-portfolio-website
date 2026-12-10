@@ -4,7 +4,7 @@
 // 两条通道，按环境变量自动选择：
 //   A) Resend（推荐，发件人是自己的域名，如 noreply@artnh.cn）
 //        RESEND_API_KEY=re_xxxx
-//        MAIL_FROM="ArtNh 作品集 <noreply@artnh.cn>"   ← 域名必须在 Resend 验证过
+//        MAIL_FROM="ArtNh 作品集 <hi@artnh.cn>"   ← 域名必须在 Resend 验证过
 //        MAIL_TO=a_cuijinlin@163.com
 //   B) SMTP 兜底（发件地址只能是登录账号本身）
 //        SMTP_HOST=smtp.163.com  SMTP_PORT=465
@@ -55,7 +55,7 @@ export default async function handler(req, res) {
   const pass = process.env.SMTP_PASS;
   const to = process.env.MAIL_TO || user;
   // MAIL_FROM 只填邮箱也能用，显示名自动补上
-  const rawFrom = (process.env.MAIL_FROM || 'noreply@artnh.cn').trim();
+  const rawFrom = (process.env.MAIL_FROM || 'hi@artnh.cn').trim();
   const mailFrom = rawFrom.includes('<') ? rawFrom : `ArtNh 作品集 <${rawFrom}>`;
 
   // 两条通道都没配 → 让前端降级到 mailto，而不是假装成功

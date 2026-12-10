@@ -9,7 +9,7 @@ export const profile = {
   school: '陕西理工大学 艺术学院',
   period: '2022.09 — 2026.06',
   status: 'AVAILABLE / 可到岗',
-  email: 'a_cuijinlin@163.com',
+  email: 'hi@artnh.cn',
   phone: '+86 188 0065 3441',
   location: '江苏 · 苏州（可上海 / 杭州）',
 };

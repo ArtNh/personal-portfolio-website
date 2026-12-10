@@ -98,7 +98,7 @@ export default function ClickEffect() {
       }
 
       const newClick = { id, x, y, styleType, labelText, randomScale, randomRotation, colorScheme, labelDir };
-      setClicks((prev) => [...prev.slice(-2), newClick]); // 同屏最多 3 个，避免狂点堆动画
+      setClicks((prev) => [...prev.slice(-3), newClick]); // 同屏最多 4 个，避免狂点堆动画
 
       // 延长动画生命周期至 2.5 秒，匹配拉长后的 CSS 缓慢渐隐时间
       setTimeout(() => {
@@ -111,7 +111,7 @@ export default function ClickEffect() {
   }, []);
 
   return (
-    <div className="fixed inset-0 pointer-events-none z-50 overflow-hidden">
+    <div className="fixed inset-0 pointer-events-none z-[54] overflow-hidden">
       {clicks.map((click) => {
         const { styleType, labelText, randomScale, randomRotation, colorScheme, labelDir } = click;
 
