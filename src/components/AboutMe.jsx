@@ -28,7 +28,7 @@ export default function AboutMe() {
   const [openIdx, setOpenIdx] = useState(-1);
 
   return (
-    <section id="about" className="relative py-20 overflow-hidden">
+    <section id="about" className="cv-auto relative py-20 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 relative z-10">
         {/* 板块标题 */}
         <div className="text-center mb-14">

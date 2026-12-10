@@ -15,7 +15,7 @@ export default function CgShowcase() {
   const motionCount = cgProjects.filter((p) => p.video).length;
 
   return (
-    <section id="motion" className="relative z-[52] py-20 sm:py-24 bg-[#0b0b0c] overflow-hidden">
+    <section id="motion" className="cv-auto relative z-[52] py-20 sm:py-24 bg-[#0b0b0c] overflow-hidden">
       {/* 蓝图网格底纹 */}
       <div
         className="absolute inset-0 pointer-events-none opacity-[0.35]"

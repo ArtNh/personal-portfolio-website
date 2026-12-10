@@ -42,6 +42,7 @@ export default function CgCard({ project, onClick }) {
           src={project.cover}
           alt={project.title}
           loading="lazy"
+          decoding="async"
           className="absolute inset-0 w-full h-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.04]"
         />
 
@@ -54,7 +55,7 @@ export default function CgCard({ project, onClick }) {
             muted
             loop
             playsInline
-            preload="auto"
+            preload="none"
             onCanPlay={() => setVideoReady(true)}
             className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${
               videoReady ? 'opacity-100' : 'opacity-0'

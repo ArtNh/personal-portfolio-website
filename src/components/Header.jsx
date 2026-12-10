@@ -29,7 +29,7 @@ export default function Header() {
   ];
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-[55] transition-all duration-300 border-b bg-white/90 backdrop-blur-md border-slate-200 text-slate-900">
+    <nav className="fixed top-0 left-0 right-0 z-[55] transition-all duration-300 border-b bg-white border-slate-200 text-slate-900">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <div className="flex items-center justify-between h-14">
           {/* Logo */}
@@ -71,7 +71,7 @@ export default function Header() {
 
       {/* 移动菜单 */}
       {isOpen && (
-        <div className="md:hidden px-4 pt-2 pb-4 space-y-1 border-t transition-all bg-white/95 backdrop-blur-md border-slate-200">
+        <div className="md:hidden px-4 pt-2 pb-4 space-y-1 border-t transition-all bg-white border-slate-200">
           {navItems.map((item) => (
             <a
               key={item.name}

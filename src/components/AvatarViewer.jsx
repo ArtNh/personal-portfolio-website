@@ -347,7 +347,7 @@ export default function AvatarViewer({ onSignature }) {
       {(failed || isMobile || !webglOk) && (
         <div className="absolute inset-0 flex items-end justify-center">
           <img
-            src="/avatar/portrait3d.png"
+            src="/avatar/portrait3d.webp"
             alt="ArtNh"
             className="h-full w-auto object-contain opacity-95"
           />

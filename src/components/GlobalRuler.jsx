@@ -6,7 +6,7 @@ export default function GlobalRuler() {
 
   return (
     /* 🎯 保持 z-[51] 的超高层级穿透导航栏 white 背景，同时定位改回 absolute 随网页高度滚动 */
-    <div className="absolute inset-y-0 left-0 right-0 pointer-events-none z-[51] overflow-hidden hidden xl:block">
+    <div className="absolute inset-y-0 left-0 right-0 pointer-events-none z-[51] overflow-hidden hidden xl:block" style={{ contain: 'paint' }}>
       
       {/* 1. 左侧贯穿全站的极细厘米刻度尺 */}
       <div className="absolute left-10 top-0 bottom-0 w-[1px] bg-slate-200/50 flex flex-col items-center">
@@ -18,7 +18,7 @@ export default function GlobalRuler() {
           >
             {/* 刻度数值标签 */}
             <div className="flex items-center gap-1 -mt-1.5 bg-white py-0.5 pr-1.5 select-none">
-              <span className={`w-1.5 ${ (idx % 10 === 0 || idx % 5 === 0) ? 'h-2 animate-bounceTick' : 'h-[1px]' }`} style={{ backgroundColor: (idx % 10 === 0 ? '#c8102e' : idx % 5 === 0 ? '#0ea5e9' : '#64748b') }}></span>
+              <span className={`w-1.5 ${ idx % 10 === 0 ? 'h-2 animate-bounceTick' : idx % 5 === 0 ? 'h-1.5' : 'h-[1px]' }`} style={{ backgroundColor: (idx % 10 === 0 ? '#c8102e' : idx % 5 === 0 ? '#0ea5e9' : '#64748b') }}></span>
               <span>{(idx * 1.2).toFixed(1)}</span>
             </div>
             
@@ -43,7 +43,7 @@ export default function GlobalRuler() {
           >
             {/* 刻度数值标签 */}
             <div className="flex items-center gap-1 -mt-1.5 bg-white py-0.5 pl-1.5 select-none flex-row-reverse">
-              <span className={`w-1.5 ${ (idx % 10 === 0 || idx % 5 === 0) ? 'h-2 animate-bounceTick' : 'h-[1px]' }`} style={{ backgroundColor: (idx % 10 === 0 ? '#c8102e' : idx % 5 === 0 ? '#0ea5e9' : '#64748b') }}></span>
+              <span className={`w-1.5 ${ idx % 10 === 0 ? 'h-2 animate-bounceTick' : idx % 5 === 0 ? 'h-1.5' : 'h-[1px]' }`} style={{ backgroundColor: (idx % 10 === 0 ? '#c8102e' : idx % 5 === 0 ? '#0ea5e9' : '#64748b') }}></span>
               <span>{(idx * 1.2).toFixed(1)}</span>
             </div>
             

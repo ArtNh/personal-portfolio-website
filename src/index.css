@@ -719,3 +719,12 @@ img {
   will-change: stroke-dashoffset;
   transform: translate3d(0, 0, 0);
 }
+
+/* ============================================================
+   性能：长页面里滚出视口的区块不再参与绘制/布局
+   （给 content-visibility 配 contain-intrinsic-size，避免滚动条跳动）
+   ============================================================ */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 1200px;
+}

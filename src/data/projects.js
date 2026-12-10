@@ -26,7 +26,7 @@ export const spatialProjects = [
       '存量社区微更新。先用气候、人群、流线三层数据找出社区真正的痛点，再把“平急两用”的装配模块落进空间，最后用干法节点和材料碳对比收口。',
     plates: [
       {
-        image: '1m_2m01.jpg',
+        image: '1m_2m01.webp',
         code: 'PLATE 01',
         label: '前期诊断 / SITE DIAGNOSIS',
         caption: '十组分析图版：气候与风频、区位、上位规划、历史文脉、SWOT、现状条件、四类人群画像、临街要素、15 分钟生活圈、空间痛点分布。',
@@ -37,7 +37,7 @@ export const spatialProjects = [
         ],
       },
       {
-        image: '1m_2m02.jpg',
+        image: '1m_2m02.webp',
         code: 'PLATE 02',
         label: '方案与节点 / SCHEME & DETAILS',
         caption: '街景鸟瞰与人视效果图、五步体块推衍、一二层平面与功能分区、生态韧性节点、材料碳排对比、空间行为轴测、文化标识、室内效果图。',
@@ -64,7 +64,7 @@ export const spatialProjects = [
       '关中农村住宅的适老化改造：从老人真实的生理限制（视力、膝腿、起夜距离）倒推尺寸，而不是先画形式再套规范。',
     plates: [
       {
-        image: '适老化空间温度设计1.jpg',
+        image: '适老化空间温度设计1.webp',
         code: 'PLATE 01',
         label: '人口与微气候 / DATA & CLIMATE',
         caption: '设计说明、区位与周边、四季日照分析、老龄化趋势曲线、50 岁以上人口占比与家庭结构现状、设计推演逻辑图。',
@@ -75,7 +75,7 @@ export const spatialProjects = [
         ],
       },
       {
-        image: '适老化空间温度设计2.jpg',
+        image: '适老化空间温度设计2.webp',
         code: 'PLATE 02',
         label: '分层轴测与效果 / EXPLODED & RENDER',
         caption: '坡屋顶、墙体、地面、家具四层爆炸轴测；原始结构、墙体优化、家具布置、灯光、地面规划、轴线六组平面分析；室内效果图与立面内景。',
@@ -102,7 +102,7 @@ export const spatialProjects = [
       '把“知行合一”的草书笔势转成游线：起笔是入口障景，行笔是坡道，顿笔处落成悬崖边的茶亭。三张图版分别管总图、技术、氛围。',
     plates: [
       {
-        image: 'mmexport1767933966017.jpg',
+        image: 'mmexport1767933966017.webp',
         code: 'PLATE 01',
         label: '总图与生成 / MASTER PLAN',
         caption: '全场总平面、区位三图、现状与光照分析、“心”字形态提取、交通与视线分析、剖面与方案生成、节点详图、四组平面方案比选、成组效果图。',
@@ -113,7 +113,7 @@ export const spatialProjects = [
         ],
       },
       {
-        image: '枯水山亭1.jpg',
+        image: '枯水山亭1.webp',
         code: 'PLATE 02',
         label: '尺寸与技术 / DIMENSION',
         caption: '带尺寸标注的庭院平面（12.3m × 15m 场地）、区位三级定位、场地竖向分析、日照与阴影轨迹、建筑剖透视。',
@@ -124,7 +124,7 @@ export const spatialProjects = [
         ],
       },
       {
-        image: '枯水山亭2.jpg',
+        image: '枯水山亭2.webp',
         code: 'PLATE 03',
         label: '氛围与季相 / ATMOSPHERE',
         caption: '茶亭夜景主图（水面倒影）、全年季相分析、植物设计理念、廊下、庭院一角、侧门、红枫特写、改造效果。',
@@ -151,7 +151,7 @@ export const spatialProjects = [
       '先算酒水销售模式，再反推空间流线：卡座要多私密、吧台要多亮、动线要多短，全部由经营模型决定，而不是先做造型。',
     plates: [
       {
-        image: '朋克九八1.jpg',
+        image: '朋克九八1.webp',
         code: 'PLATE 01',
         label: '内景与结构 / INTERIOR & STRUCTURE',
         caption: '霓虹主效果图、设计说明、一二层总平面、建筑爆炸轴测（楼板 / 二层阳台 / 二层座位 / 二层吧台）、区位分析、四组轴测分层。',
@@ -162,7 +162,7 @@ export const spatialProjects = [
         ],
       },
       {
-        image: '朋克九八2.jpg',
+        image: '朋克九八2.webp',
         code: 'PLATE 02',
         label: '灯光与生成 / LIGHT & GENERATION',
         caption: '吧台人视效果图、IP 定位表、灯光分析（线性灯 / 射灯 / 区域灯分区）、夜空间需求矩阵、空间提取轴测、平面生成四步分析。',
@@ -189,7 +189,7 @@ export const spatialProjects = [
       '非遗展示与湿地生态叠在同一块场地上：用海绵城市的源头减排机制做骨架，再用钢结构栈道把散落的节点串成一条游线。',
     plates: [
       {
-        image: '海绵城市计划-汉中自然生态艺术公园.jpg',
+        image: '海绵城市计划-汉中自然生态艺术公园.webp',
         code: 'PLATE 01',
         label: '总图与分区 / MASTER PLAN',
         caption: '空中栈道鸟瞰、区位与场地分析、体块演变、道路分析、功能分区爆炸轴测、人地关系、植被分析、文创衍生、室内外与栈道效果图。',

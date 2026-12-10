@@ -26,7 +26,7 @@ export default function SpatialArchive() {
   };
 
   return (
-    <section id="projects" className="py-16 sm:py-20 relative">
+    <section id="projects" className="cv-auto py-16 sm:py-20 relative">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         {/* 头部 */}
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-8">

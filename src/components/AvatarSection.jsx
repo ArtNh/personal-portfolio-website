@@ -32,10 +32,8 @@ export default function AvatarSection() {
     const el = frameRef.current;
     if (!el || inView) return;
 
-    // 双保险：滚到附近就挂载；没滚到也最多等 2.5 秒就挂载，
-    // 避免 IntersectionObserver 不触发时整块 3D 永远显示占位图。
-    const timer = setTimeout(() => setInView(true), 2500);
-
+    // 只在滚动靠近时才挂载：这是全站最重的一块（three.js 769KB + VRM 12MB），
+    // 绝不能跟着首页一起下载，否则首屏必卡。
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -43,13 +41,10 @@ export default function AvatarSection() {
           io.disconnect();
         }
       },
-      { rootMargin: '600px 0px' }
+      { rootMargin: '300px 0px' }
     );
     io.observe(el);
-    return () => {
-      clearTimeout(timer);
-      io.disconnect();
-    };
+    return () => io.disconnect();
   }, [inView]);
 
   return (
@@ -116,7 +111,7 @@ export default function AvatarSection() {
                 </Suspense>
               ) : (
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <img src="/avatar/portrait3d.png" alt="ArtNh" className="w-full h-full object-contain opacity-60" />
+                  <img src="/avatar/portrait3d.webp" alt="ArtNh" className="w-full h-full object-contain opacity-60" />
                 </div>
               )}
 

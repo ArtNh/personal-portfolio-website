@@ -28,9 +28,9 @@ export const cgProjects = [
       '硬光切边，钣金厚度与倒角高光是画面骨架',
       '14 秒循环动画，电商展示级节奏',
     ],
-    cover: '/cg/c30pro/cover.jpg',
+    cover: '/cg/c30pro/cover.webp',
     video: '/cg/c30pro/loop.mp4',
-    gallery: ['/cg/c30pro/kf01.jpg', '/cg/c30pro/kf02.jpg', '/cg/c30pro/kf03.jpg', '/cg/c30pro/kf05.jpg'],
+    gallery: ['/cg/c30pro/kf01.webp', '/cg/c30pro/kf02.webp', '/cg/c30pro/kf03.webp', '/cg/c30pro/kf05.webp'],
   },
   {
     id: 'lighter',
@@ -50,9 +50,9 @@ export const cgProjects = [
       '同一模型两套表达：PBR 写实 + 三渲二风格化',
       '附法线通道与参考图，过程可核对',
     ],
-    cover: '/cg/lighter/cover.jpg',
+    cover: '/cg/lighter/cover.webp',
     video: '/cg/lighter/loop.mp4',
-    gallery: ['/cg/lighter/g1.jpg', '/cg/lighter/g2.jpg', '/cg/lighter/g3.jpg'],
+    gallery: ['/cg/lighter/g1.webp', '/cg/lighter/g2.webp', '/cg/lighter/g3.webp'],
   },
   {
     id: 'orbital',
@@ -72,9 +72,9 @@ export const cgProjects = [
       '中央圆筒是唯一可透视区域，视线被强制收束',
       '右侧窄条大气弧线，交代内外关系',
     ],
-    cover: '/cg/orbital/cover.jpg',
+    cover: '/cg/orbital/cover.webp',
     video: '/cg/orbital/loop.mp4',
-    gallery: ['/cg/orbital/g1.jpg'],
+    gallery: ['/cg/orbital/g1.webp'],
   },
   {
     id: 'hk',
@@ -94,7 +94,7 @@ export const cgProjects = [
       '前景岩壁剪影压暗，制造洞窟的包裹感',
       '10 秒循环镜头，机位缓慢推进'
     ],
-    cover: '/cg/hk/cover.jpg',
+    cover: '/cg/hk/cover.webp',
     video: '/cg/hk/loop.mp4',
     gallery: []
   },
@@ -116,9 +116,9 @@ export const cgProjects = [
       '角色偏左构图，右侧留绿雾作呼吸空间',
       '10 秒循环镜头，缓慢环绕'
     ],
-    cover: '/cg/hornet/cover.jpg',
+    cover: '/cg/hornet/cover.webp',
     video: '/cg/hornet/loop.mp4',
-    gallery: ['/cg/hornet/g1.jpg', '/cg/hornet/g2.jpg']
+    gallery: ['/cg/hornet/g1.webp', '/cg/hornet/g2.webp']
   },
   {
     id: 'storm',
@@ -138,9 +138,9 @@ export const cgProjects = [
       '近景雨雾稀薄化，不遮挡主体',
       '近乎单色的冷调，暖光只在灯塔周围'
     ],
-    cover: '/cg/storm/cover.jpg',
+    cover: '/cg/storm/cover.webp',
     video: '/cg/storm/loop.mp4',
-    gallery: ['/cg/storm/g1.jpg', '/cg/storm/g2.jpg']
+    gallery: ['/cg/storm/g1.webp', '/cg/storm/g2.webp']
   },
   {
     id: 'dream',
@@ -160,9 +160,9 @@ export const cgProjects = [
       '低色温点光 + 闪烁灯管，用明暗节奏制造不安',
       '纵深透视刻意拉长，尽头永远走不到'
     ],
-    cover: '/cg/dream/cover.jpg',
+    cover: '/cg/dream/cover.webp',
     video: '/cg/dream/loop.mp4',
-    gallery: ['/cg/dream/g1.jpg']
+    gallery: ['/cg/dream/g1.webp']
   },
   {
     id: 'nebula',
@@ -182,9 +182,9 @@ export const cgProjects = [
       '灰阶颗粒材质模拟高温等离子体',
       '动态版本由 AI 补间生成，吸积盘缓慢自转'
     ],
-    cover: '/cg/nebula/cover.jpg',
+    cover: '/cg/nebula/cover.webp',
     video: '/cg/nebula/loop.mp4',
-    gallery: ['/cg/nebula/g1.jpg', '/cg/nebula/g2.jpg']
+    gallery: ['/cg/nebula/g1.webp', '/cg/nebula/g2.webp']
   },
   {
     id: 'jungle',
@@ -204,9 +204,9 @@ export const cgProjects = [
       '靠叶片遮挡造纵深，不依赖景深',
       '8 秒循环镜头，缓慢横移'
     ],
-    cover: '/cg/jungle/cover.jpg',
+    cover: '/cg/jungle/cover.webp',
     video: '/cg/jungle/loop.mp4',
-    gallery: ['/cg/jungle/g1.jpg', '/cg/jungle/g2.jpg']
+    gallery: ['/cg/jungle/g1.webp', '/cg/jungle/g2.webp']
   },
   {
     id: 'metro',
@@ -226,9 +226,9 @@ export const cgProjects = [
       '车内暖白灯带 vs 窗外过曝冷白',
       '动态版本由 AI 补间生成，镜头缓慢前推'
     ],
-    cover: '/cg/metro/cover.jpg',
+    cover: '/cg/metro/cover.webp',
     video: '/cg/metro/loop.mp4',
-    gallery: ['/cg/metro/g1.jpg', '/cg/metro/g2.jpg']
+    gallery: ['/cg/metro/g1.webp', '/cg/metro/g2.webp']
   },
   {
     id: 'life',
@@ -248,7 +248,7 @@ export const cgProjects = [
       '硬光切边，金属高光成为画面骨架',
       '深青到黑的渐变背景，制造悬浮感'
     ],
-    cover: '/cg/life/cover.jpg',
+    cover: '/cg/life/cover.webp',
     video: '/cg/life/loop.mp4',
     gallery: []
   },
@@ -270,8 +270,8 @@ export const cgProjects = [
       '正红背景与灰白主体的强对比',
       '7 秒循环，旋转展示'
     ],
-    cover: '/cg/cola/cover.jpg',
+    cover: '/cg/cola/cover.webp',
     video: '/cg/cola/loop.mp4',
-    gallery: ['/cg/cola/g1.jpg']
+    gallery: ['/cg/cola/g1.webp']
   }
 ];

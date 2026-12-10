@@ -115,7 +115,7 @@ export default function HeroSection() {
           <figure className="relative border border-slate-300 bg-white p-2.5 shadow-[0_20px_60px_rgba(15,23,42,0.10)]">
             <div className="relative overflow-hidden bg-[#05070b]">
               <img
-                src="/cg/orbital/cover.jpg"
+                src="/cg/orbital/cover.webp"
                 alt="球形空间站 — 球壳内壁的模块化舱体与半透明中央圆筒"
                 width="1920"
                 height="1080"
