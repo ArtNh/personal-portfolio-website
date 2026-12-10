@@ -27,15 +27,12 @@ export default function Footer() {
               崔金林 / CUI JIN-LIN
             </p>
             <p className="mt-2 text-[12.5px] leading-[1.8] text-slate-500 font-light max-w-xs">
-              环境设计本科 · Blender 风格化影像与三渲二。
-              陕西理工大学艺术学院 环设 2201。
+              三维建模师（硬表面 / 产品视觉）· 现居苏州，可上海 / 杭州。
+              Blender · Plasticity · NPR 三渲二。
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[11px] tracking-[0.08em]">
               <a href="mailto:a_cuijinlin@163.com" className="text-slate-600 hover:text-[#c8102e] transition-colors">
                 a_cuijinlin@163.com
-              </a>
-              <a href="tel:+8618800653441" className="text-slate-600 hover:text-[#c8102e] transition-colors">
-                +86 188 0065 3441
               </a>
             </div>
           </div>
@@ -53,16 +50,6 @@ export default function Footer() {
                   </a>
                 </li>
               ))}
-              <li>
-                <a
-                  href="/resume.pdf"
-                  target="_blank"
-                  rel="noopener"
-                  className="text-slate-600 hover:text-[#c8102e] transition-colors"
-                >
-                  简历 PDF ↗
-                </a>
-              </li>
             </ul>
           </div>
 

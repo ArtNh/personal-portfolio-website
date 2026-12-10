@@ -69,7 +69,7 @@ export default function HeroSection() {
             </span>
           </div>
 
-          {/* 入口：作品 / 简历（主按钮）/ 空间档案 */}
+          {/* 入口：作品 / 空间档案 */}
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <a
               href="#motion"
@@ -81,15 +81,10 @@ export default function HeroSection() {
               </svg>
             </a>
             <a
-              href="/resume.pdf"
-              target="_blank"
-              rel="noopener"
-              className="px-6 py-3 border-2 border-[#c8102e] bg-white text-[#c8102e] hover:bg-[#c8102e] hover:text-white font-mono text-[11px] font-bold tracking-[0.14em] transition-colors duration-300 flex items-center gap-2"
+              href="#contact"
+              className="px-6 py-3 border border-slate-300 bg-white hover:border-[#c8102e] hover:text-[#c8102e] text-slate-800 font-mono text-[11px] font-semibold tracking-[0.14em] transition-colors duration-300"
             >
-              简历 / RESUME
-              <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M12 3v12M7 11l5 5 5-5M4 21h16" />
-              </svg>
+              谈合作 / CONTACT
             </a>
             <a
               href="#projects"

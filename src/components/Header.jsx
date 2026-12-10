@@ -54,28 +54,10 @@ export default function Header() {
                 </a>
               ))}
             </div>
-            {/* 简历：常驻主入口 */}
-            <a
-              href="/resume.pdf"
-              target="_blank"
-              rel="noopener"
-              className="whitespace-nowrap shrink-0 flex items-center gap-1.5 px-3 py-1.5 border border-[#c8102e] text-[#c8102e] hover:bg-[#c8102e] hover:text-white font-mono text-[11px] font-bold tracking-[0.1em] transition-colors"
-            >
-              简历 PDF
-              <DownIcon />
-            </a>
           </div>
 
           {/* 移动端 */}
           <div className="flex md:hidden items-center gap-2">
-            <a
-              href="/resume.pdf"
-              target="_blank"
-              rel="noopener"
-              className="px-2.5 py-1 border border-[#c8102e] text-[#c8102e] font-mono text-[10px] font-bold tracking-[0.08em]"
-            >
-              简历
-            </a>
             <button
               onClick={() => setIsOpen(!isOpen)}
               className="p-2 hover:text-[#c8102e] focus:outline-none cursor-pointer"
@@ -100,16 +82,6 @@ export default function Header() {
               {item.name}
             </a>
           ))}
-          <a
-            href="/resume.pdf"
-            target="_blank"
-            rel="noopener"
-            onClick={() => setIsOpen(false)}
-            className="mt-2 flex items-center justify-between px-3 py-2.5 bg-[#c8102e] text-white font-mono text-[12px] tracking-[0.06em]"
-          >
-            下载简历 / RESUME
-            <DownIcon />
-          </a>
         </div>
       )}
     </nav>

@@ -174,7 +174,6 @@ export default function AboutMe() {
                 >
                   {profile.email}
                 </a>
-                <p className="font-mono text-[13px] text-slate-500 mt-1.5">{profile.phone}</p>
               </div>
             </div>
           </aside>

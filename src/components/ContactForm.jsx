@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
-import { MailIcon, PhoneIcon, MapPinIcon } from './SvgIcons';
+import { MailIcon, MapPinIcon } from './SvgIcons';
 
 const EMAIL = 'a_cuijinlin@163.com';
-const PHONE = '+86 188 0065 3441';
 
 const SendIcon = () => (
   <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4">
@@ -121,8 +120,7 @@ export default function ContactForm() {
 
   const details = [
     { icon: <MailIcon className="w-4 h-4 text-[#c8102e]" />, label: '邮箱 / EMAIL', value: EMAIL, key: 'email' },
-    { icon: <PhoneIcon className="w-4 h-4 text-[#c8102e]" />, label: '电话 / PHONE', value: PHONE, key: 'phone' },
-    { icon: <MapPinIcon className="w-4 h-4 text-[#c8102e]" />, label: '驻地 / BASE', value: '陕西 · 汉中', key: 'loc' },
+    { icon: <MapPinIcon className="w-4 h-4 text-[#c8102e]" />, label: '驻地 / BASE', value: '江苏 · 苏州（可上海 / 杭州）', key: 'loc' },
   ];
 
   return (
@@ -132,7 +130,7 @@ export default function ContactForm() {
           <div className="flex items-center gap-2 mb-3">
             <span className="w-1.5 h-1.5 bg-[#c8102e]" />
             <span className="font-mono text-[11px] tracking-[0.2em] uppercase text-slate-400">
-              CONTACT / 合作与简历
+              CONTACT / 合作联系
             </span>
           </div>
           <h2 className="font-sans font-black text-3xl sm:text-[38px] tracking-tight uppercase text-slate-900 leading-none">
@@ -194,17 +192,6 @@ export default function ContactForm() {
               <SendIcon />
             </a>
 
-            <a
-              href="/resume.pdf"
-              target="_blank"
-              rel="noopener"
-              className="mt-3 flex items-center justify-between px-5 py-3 border border-slate-300 bg-white hover:border-[#c8102e] hover:text-[#c8102e] text-slate-700 transition-colors"
-            >
-              <span className="font-mono text-[11px] font-bold tracking-[0.12em]">
-                下载简历 / RESUME
-              </span>
-              <span className="font-mono text-[11px]">PDF ↗</span>
-            </a>
           </div>
 
           {/* 右：表单 */}
