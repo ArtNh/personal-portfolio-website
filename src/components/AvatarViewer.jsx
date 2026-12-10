@@ -162,8 +162,21 @@ export default function AvatarViewer({ onSignature }) {
 
         root.add(vrm.scene);
 
-        // 不再手动摆手臂：新模型自带自然下垂姿态，再叠加旋转会把袖子从肩缝上拽开。
-        // 如果以后换的模型是 T-pose，再按骨骼名单独加姿势，不要套用旧参数。
+        // 摆姿势：模型默认是 T-pose，要放成自然站姿。
+        // 关键是「分摊」——肩 0.18 + 上臂 0.85 + 前臂 0.12，单根骨头一口气转 1.2 会把腋下蒙皮扯开。
+        const pose = (name, x, y, z) => {
+          const bone = vrm.humanoid?.getNormalizedBoneNode(name);
+          if (!bone) return;
+          if (x !== undefined) bone.rotation.x = x;
+          if (y !== undefined) bone.rotation.y = y;
+          if (z !== undefined) bone.rotation.z = z;
+        };
+        pose('leftShoulder', 0, 0, -0.18);
+        pose('rightShoulder', 0, 0, 0.18);
+        pose('leftUpperArm', 0.04, 0, -0.82);
+        pose('rightUpperArm', 0.04, 0, 0.82);
+        pose('leftLowerArm', 0, 0, -0.12);
+        pose('rightLowerArm', 0, 0, 0.12);
 
         // 取景：优先用骨骼世界坐标定身高（蒙皮网格的包围盒不可信），
         // 缩放到 1.7 米站高后落到地面，相机用固定机位 —— 换模型也不会切头。
@@ -235,9 +248,22 @@ export default function AvatarViewer({ onSignature }) {
       const t = clock.elapsedTime;
 
       if (vrm) {
-        // 注视目标跟随指针
+        // 注视目标跟随指针（驱动眼球）
         lookTarget.position.x += (pointer.x * 0.9 - lookTarget.position.x) * 0.08;
         lookTarget.position.y += (view.headY - pointer.y * 0.55 - lookTarget.position.y) * 0.08;
+
+        // 头也转过去：只靠眼球看不出效果，加头部跟随才读得出来
+        const headBone = vrm.humanoid?.getNormalizedBoneNode('head');
+        const neckBone = vrm.humanoid?.getNormalizedBoneNode('neck');
+        if (headBone) {
+          headBone.rotation.y += (pointer.x * 0.34 - headBone.rotation.y) * 0.06;
+          headBone.rotation.x += (pointer.y * 0.16 - headBone.rotation.x) * 0.06;
+          headBone.rotation.z += (-pointer.x * 0.06 - headBone.rotation.z) * 0.06;
+        }
+        if (neckBone) {
+          neckBone.rotation.y += (pointer.x * 0.12 - neckBone.rotation.y) * 0.05;
+          neckBone.rotation.x += (pointer.y * 0.06 - neckBone.rotation.x) * 0.05;
+        }
 
         // 呼吸：轻微起伏 + 肩线摆动
         const breath = Math.sin(t * 1.25) * 0.012;
