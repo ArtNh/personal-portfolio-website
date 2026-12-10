@@ -1,12 +1,16 @@
 // Vercel Serverless Function —— 真实收信接口
-// 前端 POST /api/contact，这里通过 SMTP 把留言发到邮箱。
-// 环境变量（在 Vercel 项目 Settings → Environment Variables 里填）：
-//   SMTP_HOST=smpt.163.com      163 邮箱填 smtp.163.com
-//   SMTP_PORT=465
-//   SMTP_USER=a_cuijinlin@163.com
-//   SMTP_PASS=<163 邮箱的“SMTP/IMAP 授权码”，不是登录密码>
-//   MAIL_TO=a_cuijinlin@163.com   （可选，默认发给 SMTP_USER）
-// 没配 SMTP 时返回 503，前端会自动降级到「打开邮件客户端」。
+// 前端 POST /api/contact，这里把留言发到邮箱。
+//
+// 两条通道，按环境变量自动选择：
+//   A) Resend（推荐，发件人是自己的域名，如 noreply@artnh.cn）
+//        RESEND_API_KEY=re_xxxx
+//        MAIL_FROM="ArtNh 作品集 <noreply@artnh.cn>"   ← 域名必须在 Resend 验证过
+//        MAIL_TO=a_cuijinlin@163.com
+//   B) SMTP 兜底（发件地址只能是登录账号本身）
+//        SMTP_HOST=smtp.163.com  SMTP_PORT=465
+//        SMTP_USER=a_cuijinlin@163.com  SMTP_PASS=<163 授权码>
+//        MAIL_TO=a_cuijinlin@163.com
+// 两条都没配时返回 503，前端自动降级到「打开邮件客户端」。
 
 import nodemailer from 'nodemailer';
 
@@ -44,28 +48,20 @@ export default async function handler(req, res) {
     return res.status(400).json({ ok: false, code: 'BAD_EMAIL' });
   }
 
+  const resendKey = process.env.RESEND_API_KEY;
   const host = process.env.SMTP_HOST;
   const port = Number(process.env.SMTP_PORT || 465);
   const user = process.env.SMTP_USER;
   const pass = process.env.SMTP_PASS;
   const to = process.env.MAIL_TO || user;
+  const mailFrom = process.env.MAIL_FROM || `ArtNh 作品集 <noreply@artnh.cn>`;
 
-  if (!host || !user || !pass) {
-    // 明确告诉前端：通道没配好，请降级到 mailto，而不是假装成功
-    return res.status(503).json({ ok: false, code: 'SMTP_NOT_CONFIGURED' });
+  // 两条通道都没配 → 让前端降级到 mailto，而不是假装成功
+  if (!resendKey && !(host && user && pass)) {
+    return res.status(503).json({ ok: false, code: 'MAIL_NOT_CONFIGURED' });
   }
 
   try {
-    const transporter = nodemailer.createTransport({
-      host,
-      port,
-      secure: port === 465,
-      auth: { user, pass },
-      connectionTimeout: 12000,
-      greetingTimeout: 12000,
-      socketTimeout: 20000,
-    });
-
     const text = [
       `称呼：${name}`,
       `邮箱：${email}`,
@@ -94,16 +90,54 @@ export default async function handler(req, res) {
       <p style="margin:20px 0 0;color:#9aa0a8;font-size:12px">—— 来自 www.artnh.cn 联系表单 · 直接点「回复」即可联系来信人</p>
     </div>`;
 
+    const mailSubject = `[作品集] ${name}${subject ? ' · ' + subject : ''}`;
+
+    if (resendKey) {
+      // A) Resend：发件人用自己的域名，收件人直接点回复即回到访客
+      const r = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${resendKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          from: mailFrom,
+          to: [to],
+          reply_to: email,
+          subject: mailSubject,
+          text,
+          html,
+        }),
+      });
+      if (!r.ok) {
+        const detail = await r.text();
+        console.error('[contact] resend failed:', r.status, detail.slice(0, 300));
+        return res.status(502).json({ ok: false, code: 'SEND_FAILED' });
+      }
+      return res.status(200).json({ ok: true, channel: 'resend' });
+    }
+
+    // B) SMTP 兜底
+    const transporter = nodemailer.createTransport({
+      host,
+      port,
+      secure: port === 465,
+      auth: { user, pass },
+      connectionTimeout: 12000,
+      greetingTimeout: 12000,
+      socketTimeout: 20000,
+    });
+
     await transporter.sendMail({
       from: `"${displayName}" <${user}>`,
       to,
       replyTo: `"${name}" <${email}>`,
-      subject: `[作品集] ${name}${subject ? ' · ' + subject : ''}`,
+      subject: mailSubject,
       text,
       html,
     });
 
-    return res.status(200).json({ ok: true });
+    return res.status(200).json({ ok: true, channel: 'smtp' });
   } catch (err) {
     console.error('[contact] send failed:', err && err.message);
     return res.status(502).json({ ok: false, code: 'SEND_FAILED' });

@@ -80,13 +80,13 @@ export default function ContactForm() {
       }
 
       // 接口不存在 / 未配置 SMTP → 老老实实降级到邮件客户端
-      if (!data || res.status === 404 || (data && data.code === 'SMTP_NOT_CONFIGURED')) {
+      if (!data || res.status === 404 || (data && (data.code === 'SMTP_NOT_CONFIGURED' || data.code === 'MAIL_NOT_CONFIGURED'))) {
         const href = buildMailto();
         setMailtoHref(href);
         setStatus('fallback');
         setNotice(
-          data && data.code === 'SMTP_NOT_CONFIGURED'
-            ? '服务器还没配邮件通道（缺 SMTP 授权码），已改用你自己的邮件客户端发送。'
+          data && (data.code === 'SMTP_NOT_CONFIGURED' || data.code === 'MAIL_NOT_CONFIGURED')
+            ? '服务器还没配邮件通道，已改用你自己的邮件客户端发送。'
             : '当前是本地预览环境，没有后端，已改用你自己的邮件客户端发送。'
         );
         window.location.href = href;
