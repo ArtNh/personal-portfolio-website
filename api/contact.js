@@ -11,6 +11,8 @@
 import nodemailer from 'nodemailer';
 
 const clean = (v, max = 2000) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
+const esc = (v) =>
+  String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -74,12 +76,31 @@ export default async function handler(req, res) {
       '—— 来自作品集联系表单',
     ].join('\n');
 
+    // 发件地址只能是认证账号本身（SMTP 限制，不能冒充访客），
+    // 但「显示名 + 主题」可以带上访客信息，Reply-To 指向访客邮箱：
+    // 你点「回复」就是回给访客本人。
+    const displayName = `${name}（作品集来信）`;
+
+    const html = `<div style="font:14px/1.75 -apple-system,'PingFang SC','Microsoft YaHei',sans-serif;color:#1a1a1a">
+      <p style="margin:0 0 14px;font:11px/1.6 ui-monospace,monospace;letter-spacing:.1em;color:#8a8f98">
+        NEW MESSAGE / 作品集表单
+      </p>
+      <table style="border-collapse:collapse;margin:0 0 16px">
+        <tr><td style="padding:4px 14px 4px 0;color:#8a8f98">称呼</td><td style="padding:4px 0"><b>${esc(name)}</b></td></tr>
+        <tr><td style="padding:4px 14px 4px 0;color:#8a8f98">邮箱</td><td style="padding:4px 0"><a href="mailto:${esc(email)}" style="color:#c8102e">${esc(email)}</a></td></tr>
+        <tr><td style="padding:4px 14px 4px 0;color:#8a8f98">主题</td><td style="padding:4px 0">${esc(subject || '（未填）')}</td></tr>
+      </table>
+      <div style="border-left:2px solid #c8102e;padding:2px 0 2px 14px;white-space:pre-wrap">${esc(message)}</div>
+      <p style="margin:20px 0 0;color:#9aa0a8;font-size:12px">—— 来自 www.artnh.cn 联系表单 · 直接点「回复」即可联系来信人</p>
+    </div>`;
+
     await transporter.sendMail({
-      from: `"作品集留言" <${user}>`,
+      from: `"${displayName}" <${user}>`,
       to,
       replyTo: `"${name}" <${email}>`,
-      subject: `[作品集] ${subject || `${name} 的留言`}`,
+      subject: `[作品集] ${name}${subject ? ' · ' + subject : ''}`,
       text,
+      html,
     });
 
     return res.status(200).json({ ok: true });
