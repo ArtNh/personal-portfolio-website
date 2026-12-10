@@ -54,7 +54,9 @@ export default async function handler(req, res) {
   const user = process.env.SMTP_USER;
   const pass = process.env.SMTP_PASS;
   const to = process.env.MAIL_TO || user;
-  const mailFrom = process.env.MAIL_FROM || `ArtNh 作品集 <noreply@artnh.cn>`;
+  // MAIL_FROM 只填邮箱也能用，显示名自动补上
+  const rawFrom = (process.env.MAIL_FROM || 'noreply@artnh.cn').trim();
+  const mailFrom = rawFrom.includes('<') ? rawFrom : `ArtNh 作品集 <${rawFrom}>`;
 
   // 两条通道都没配 → 让前端降级到 mailto，而不是假装成功
   if (!resendKey && !(host && user && pass)) {
