@@ -42,7 +42,7 @@ export default function HeroSection() {
           <div className="flex items-center gap-2 mb-5">
             <span className="w-1.5 h-1.5 rounded-full bg-[#c8102e] animate-pulse" />
             <span className="font-mono text-[11px] tracking-[0.16em] text-slate-500 uppercase">
-              CUI JIN-LIN · BLENDER NPR / 3D
+              CUI JIN-LIN · HARD SURFACE / NPR
             </span>
           </div>
 
@@ -54,18 +54,18 @@ export default function HeroSection() {
           </h1>
 
           <p className="mt-5 max-w-[30em] text-[14px] leading-[1.85] text-slate-600 font-light">
-            做 Blender 风格化影像与三渲二：场景、氛围、镜头、角色。
-            环境设计出身，所以先想清「光从哪来、视线往哪走」，再动手建模。
+            三维建模师：Blender 硬表面与 NPR 风格化影像，Plasticity 做工业级 NURBS 建构。
+            产品拆解、结构反推、规范资产交付都能独立走完；环境设计出身，先想清结构再落面。
           </p>
 
           {/* 状态 */}
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <span className="inline-flex items-center gap-2 px-3 py-1.5 border border-[#c8102e]/30 bg-[#c8102e]/[0.04] font-mono text-[11px] tracking-[0.1em] text-[#c8102e]">
               <span className="w-1.5 h-1.5 rounded-full bg-[#c8102e] animate-ping" />
-              AVAILABLE · 可接单 / 求职中
+              AVAILABLE · 可到岗 / 可接单
             </span>
             <span className="font-mono text-[11px] tracking-[0.1em] text-slate-400">
-              2026.06 毕业 · 陕西理工大学
+              苏州 · 可上海 / 杭州
             </span>
           </div>
 

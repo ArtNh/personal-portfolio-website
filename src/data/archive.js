@@ -8,10 +8,10 @@ export const profile = {
   program: '环境设计（环设 2201 班）',
   school: '陕西理工大学 艺术学院',
   period: '2022.09 — 2026.06',
-  status: 'AVAILABLE / 可接单',
+  status: 'AVAILABLE / 可到岗',
   email: 'a_cuijinlin@163.com',
   phone: '+86 188 0065 3441',
-  location: '陕西 · 汉中',
+  location: '江苏 · 苏州（可上海 / 杭州）',
 };
 
 // 顶部计量：数字全部可由站内内容核对
@@ -31,8 +31,12 @@ export const skills = [
     items: ['AutoCAD', 'SketchUp', 'Rhino', 'Grasshopper', 'D5 Render', 'Enscape', 'QGIS'],
   },
   {
-    group: 'CG / 三维影像',
-    items: ['Blender', '三渲二 Toon Shading', '描边 / 几何节点', '绑定 Rigging', '产品动画'],
+    group: 'HARD SURFACE / 硬表面',
+    items: ['Plasticity（NURBS）', 'Blender 硬表面', '分件装配', '四边面规范拓扑', 'STL / 3MF 打印规范'],
+  },
+  {
+    group: 'NPR / 风格化',
+    items: ['三渲二 Toon', '网点 / 描边节点组', '体积光', '产品动画'],
   },
   {
     group: 'CHARACTER / 角色',
