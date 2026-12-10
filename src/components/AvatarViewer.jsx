@@ -162,18 +162,8 @@ export default function AvatarViewer({ onSignature }) {
 
         root.add(vrm.scene);
 
-        // 由 T-pose 摆成自然站姿：手臂下垂、手肘微屈
-        const pose = (name, x, y, z) => {
-          const bone = vrm.humanoid?.getNormalizedBoneNode(name);
-          if (!bone) return;
-          if (x !== undefined) bone.rotation.x = x;
-          if (y !== undefined) bone.rotation.y = y;
-          if (z !== undefined) bone.rotation.z = z;
-        };
-        pose('leftUpperArm', 0.05, 0, -1.18);
-        pose('rightUpperArm', 0.05, 0, 1.18);
-        pose('leftLowerArm', 0, 0, -0.16);
-        pose('rightLowerArm', 0, 0, 0.16);
+        // 不再手动摆手臂：新模型自带自然下垂姿态，再叠加旋转会把袖子从肩缝上拽开。
+        // 如果以后换的模型是 T-pose，再按骨骼名单独加姿势，不要套用旧参数。
 
         // 取景：优先用骨骼世界坐标定身高（蒙皮网格的包围盒不可信），
         // 缩放到 1.7 米站高后落到地面，相机用固定机位 —— 换模型也不会切头。
