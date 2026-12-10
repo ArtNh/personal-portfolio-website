@@ -151,18 +151,13 @@ export default function AvatarViewer({ onSignature }) {
           obj.frustumCulled = false;
         });
 
-        // VRM 1.0 规范里模型面朝 +Z（背对相机），必须转到面向观众。
-        // 判断依据用 glTF 扩展（VRMC_vrm = 1.0 / VRM = 0.x），比读 metaVersion 稳。
+        // 朝向：VRM 1.0 的模型面朝 +Z，相机也在 +Z，本身正对镜头，不需要旋转。
+        // 之前多转了 180° 才看到后脑勺。以后换模型若发现是背面，把 FLIP_FACING 改 true。
+        const FLIP_FACING = false;
+        if (FLIP_FACING) vrm.scene.rotation.y = Math.PI;
         const gltfJson = gltf.parser?.json || {};
-        const isVrm1 = Boolean(gltfJson.extensions?.VRMC_vrm);
-        if (isVrm1) {
-          vrm.scene.rotation.y = Math.PI;
-        } else {
-          try {
-            VRMUtils.rotateVRM0(vrm);
-          } catch {
-            vrm.scene.rotation.y = Math.PI;
-          }
+        if (!gltfJson.extensions?.VRMC_vrm && !FLIP_FACING) {
+          // VRM 0.x 由 three-vrm 内部对齐，这里不再叠加旋转
         }
 
         root.add(vrm.scene);
