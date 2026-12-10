@@ -11,6 +11,50 @@ export const cgCategories = [
 
 export const cgProjects = [
   {
+    id: 'c30pro',
+    code: 'SHOT_011',
+    kind: 'PRODUCT',
+    kindCn: '硬表面 / 产品动画',
+    title: 'C30Pro 机箱',
+    subtitle: 'C30PRO CHASSIS · EXPLODED ANIMATION',
+    year: '2026.12',
+    runtime: '14s LOOP',
+    tagline: '一台机箱从落地、螺丝升起、逐层炸开再合拢：所有分件按真实装配关系拆，不是随手飘。',
+    description:
+      '主体在 Plasticity 里用 NURBS 建，密集蜂窝散热孔靠曲面阵列生成，避开多边形布尔最容易出的拓扑畸变和法线撕裂；分件、材质、布光与动画在 Blender 里完成。\n\n拆解顺序照着真实装配走：先是顶盖与侧透玻璃上浮，再到主板仓、散热网与前 I/O 逐层分离。黑色背景压掉环境信息，只留一盏硬光切边缘，让钣金厚度、冲孔阵列和倒角高光成为画面里唯一的信息。',
+    highlights: [
+      'Plasticity NURBS 曲面阵列生成蜂窝散热孔，无拓扑畸变',
+      '按真实装配关系分件，拆解顺序可被工程复核',
+      '硬光切边，钣金厚度与倒角高光是画面骨架',
+      '14 秒循环动画，电商展示级节奏',
+    ],
+    cover: '/cg/c30pro/cover.jpg',
+    video: '/cg/c30pro/loop.mp4',
+    gallery: ['/cg/c30pro/kf01.jpg', '/cg/c30pro/kf02.jpg', '/cg/c30pro/kf03.jpg', '/cg/c30pro/kf05.jpg'],
+  },
+  {
+    id: 'lighter',
+    code: 'SHOT_012',
+    kind: 'PRODUCT',
+    kindCn: '硬表面 / 影视道具',
+    title: '反向打火机',
+    subtitle: 'REVERSE LIGHTER · PROP RECONSTRUCTION',
+    year: '2026.12',
+    runtime: '8s LOOP',
+    tagline: '照着《流浪地球》剧照反推出来的道具：先校准比例，再补看不见的内部结构，最后把丝印与拉丝分开做。',
+    description:
+      '没有工程图，只有多视角剧照。做法是先按画面里的透视与已知参照物校准整体比例，再补全被遮挡的背面与内部结构，让模型在任意机位都站得住。\n\n材质按实体工业印刷的层级拆：丝印图案单独一层，压在保护层下面，与金属拉丝各向异性的走向对齐同一个倒角方向。风格化版本则把明暗压成三档，只留硬边高光，看的是同一套结构在两种语言下都成立。',
+    highlights: [
+      '多视角剧照反推比例，补全被遮挡结构',
+      '丝印层 / 保护层 / 拉丝纹路分层，倒角受光方向统一',
+      '同一模型两套表达：PBR 写实 + 三渲二风格化',
+      '附法线通道与参考图，过程可核对',
+    ],
+    cover: '/cg/lighter/cover.jpg',
+    video: '/cg/lighter/loop.mp4',
+    gallery: ['/cg/lighter/g1.jpg', '/cg/lighter/g2.jpg', '/cg/lighter/g3.jpg'],
+  },
+  {
     id: 'orbital',
     code: 'SHOT_010',
     kind: 'SCENE',

@@ -17,7 +17,7 @@ export const profile = {
 // 顶部计量：数字全部可由站内内容核对
 // 2026-12 校准：空间项目 5 个 / 图版 10 张 / 影像 9 件（原写 13 件作品、4 个方案，与页面实际不符）
 export const stats = [
-  { value: '15', unit: 'WORKS', label: '作品总数', desc: '5 空间项目 + 10 影像' },
+  { value: '17', unit: 'WORKS', label: '作品总数', desc: '5 空间项目 + 12 影像' },
   { value: '05', unit: 'SCHEMES', label: '空间设计', desc: '场地诊断到施工节点' },
   { value: '10', unit: 'PLATES', label: '交付图版', desc: '每张图都能点开看' },
   { value: '01', unit: 'CLIENT', label: '商业交付', desc: 'AI 模型人工修复' },

@@ -151,10 +151,18 @@ export default function AvatarViewer({ onSignature }) {
           obj.frustumCulled = false;
         });
 
-        // VRM 1.0 规范里模型面朝 +Z（背对相机），这里转到面向观众；
-        // VRM 0.x 由 three-vrm 内部处理，不再翻转。
-        if (vrm.meta?.metaVersion === '1' || vrm.meta?.metaVersion === 1) {
+        // VRM 1.0 规范里模型面朝 +Z（背对相机），必须转到面向观众。
+        // 判断依据用 glTF 扩展（VRMC_vrm = 1.0 / VRM = 0.x），比读 metaVersion 稳。
+        const gltfJson = gltf.parser?.json || {};
+        const isVrm1 = Boolean(gltfJson.extensions?.VRMC_vrm);
+        if (isVrm1) {
           vrm.scene.rotation.y = Math.PI;
+        } else {
+          try {
+            VRMUtils.rotateVRM0(vrm);
+          } catch {
+            vrm.scene.rotation.y = Math.PI;
+          }
         }
 
         root.add(vrm.scene);

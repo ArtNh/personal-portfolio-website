@@ -11,7 +11,7 @@ const offer = [
 
 export default function HeroSection() {
   const facts = [
-    ['10', 'CG SHOTS', 'Blender 影像'],
+    ['12', 'CG SHOTS', 'Blender 影像'],
     ['05', 'SPACE', '空间项目'],
     ['10', 'PLATES', '交付图版'],
     ['01', 'CLIENT', '商业委托'],
@@ -153,7 +153,7 @@ export default function HeroSection() {
                 href="#motion"
                 className="shrink-0 font-mono text-[10px] tracking-[0.12em] uppercase text-slate-500 hover:text-[#c8102e] border-b border-slate-300 hover:border-[#c8102e] pb-0.5 transition-colors"
               >
-                10 件影像 →
+                12 件影像 →
               </a>
             </figcaption>
           </figure>
