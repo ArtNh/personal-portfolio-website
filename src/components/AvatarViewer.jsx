@@ -163,7 +163,7 @@ export default function AvatarViewer({ onSignature }) {
         root.add(vrm.scene);
 
         // 摆姿势：模型默认是 T-pose，要放成自然站姿。
-        // 关键是「分摊」——肩 0.18 + 上臂 0.85 + 前臂 0.12，单根骨头一口气转 1.2 会把腋下蒙皮扯开。
+        // 关键是「分摊」——肩 0.12 + 上臂 0.60 + 前臂 0.08，单根骨头一口气转 1.2 会把腋下蒙皮扯开。
         const pose = (name, x, y, z) => {
           const bone = vrm.humanoid?.getNormalizedBoneNode(name);
           if (!bone) return;
@@ -171,12 +171,12 @@ export default function AvatarViewer({ onSignature }) {
           if (y !== undefined) bone.rotation.y = y;
           if (z !== undefined) bone.rotation.z = z;
         };
-        pose('leftShoulder', 0, 0, -0.18);
-        pose('rightShoulder', 0, 0, 0.18);
-        pose('leftUpperArm', 0.04, 0, -0.82);
-        pose('rightUpperArm', 0.04, 0, 0.82);
-        pose('leftLowerArm', 0, 0, -0.12);
-        pose('rightLowerArm', 0, 0, 0.12);
+        pose('leftShoulder', 0, 0, -0.12);
+        pose('rightShoulder', 0, 0, 0.12);
+        pose('leftUpperArm', 0.03, 0, -0.6);
+        pose('rightUpperArm', 0.03, 0, 0.6);
+        pose('leftLowerArm', 0, 0, -0.08);
+        pose('rightLowerArm', 0, 0, 0.08);
 
         // 取景：优先用骨骼世界坐标定身高（蒙皮网格的包围盒不可信），
         // 缩放到 1.7 米站高后落到地面，相机用固定机位 —— 换模型也不会切头。
